@@ -2,11 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#0f172a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" href="./icon-192.png">
-    <title>EjariClear RentCheck | Dubai RERA & Ejari Administrative Case Predictor</title>
+    <title>EjariClear RentCheck | Dubai RERA &amp; Ejari Administrative Case Predictor</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Cairo (for crisp Arabic typography) -->
@@ -21,12 +24,19 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
+            background-color: #f1f5f9;
             color: #0f172a;
+            -webkit-tap-highlight-color: transparent;
         }
         .font-arabic {
             font-family: 'Cairo', sans-serif;
             direction: rtl;
+        }
+        .safe-bottom {
+            padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+        }
+        body.pwa-standalone header.sticky {
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
         }
         /* Print Styles for Official RDC Administrative Dossier */
         @media print {
@@ -67,44 +77,44 @@
         }
     </style>
 </head>
-<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900">
+<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900 pb-24 md:pb-8">
 
-    <!-- Top Mandatory Regulatory & Administrative Disclaimer Banner -->
-    <div class="bg-slate-900 text-slate-200 text-xs py-2.5 px-4 border-b border-slate-800 no-print">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-            <div class="flex items-start sm:items-center gap-2">
-                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 uppercase tracking-wider shrink-0">
-                    Administrative Tool Only
+    <!-- Compact Top Notice Strip (Keeps Screen Space Clean on Mobile) -->
+    <div class="bg-slate-900 text-slate-200 text-[11px] sm:text-xs py-2 px-4 border-b border-slate-800 no-print">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 uppercase tracking-wider shrink-0">
+                    Admin Tool
                 </span>
-                <p class="leading-relaxed">
-                    <strong>Disclaimer:</strong> EjariClear RentCheck is strictly an administrative document-formatting and statistical prediction tool. It is <strong>not a law firm</strong>, does not provide legal representation, and offers administrative typing assistance modeled on <strong>Dubai Decree No. 43 of 2013</strong> &amp; Law No. 26 of 2007.
+                <p class="truncate sm:whitespace-normal sm:leading-relaxed">
+                    <strong class="hidden sm:inline">Disclaimer:</strong> Administrative formatting &amp; statistical tool modeled on <strong>Decree 43/2013</strong> &amp; Law 26/2007 (not a law firm).
                 </p>
             </div>
-            <button type="button" onclick="openDisclaimerModal()" class="text-emerald-400 hover:text-emerald-300 underline font-medium shrink-0">
-                Full Compliance Notice
+            <button type="button" onclick="openDisclaimerModal()" class="text-emerald-400 hover:text-emerald-300 underline font-semibold shrink-0">
+                Compliance
             </button>
         </div>
     </div>
 
-    <!-- Main Navigation Header -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2.5 md:py-0 md:h-16 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+    <!-- Main App Header -->
+    <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-3">
             <!-- Brand -->
-            <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-900 to-emerald-900 flex items-center justify-center text-white shadow-sm shrink-0">
-                    <i data-lucide="shield-check" class="w-6 h-6 text-emerald-400"></i>
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-gradient-to-br from-slate-900 to-emerald-900 flex items-center justify-center text-white shadow-sm shrink-0">
+                    <i data-lucide="shield-check" class="w-5 h-5 md:w-6 md:h-6 text-emerald-400"></i>
                 </div>
                 <div class="min-w-0">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        <span class="font-bold text-base sm:text-lg tracking-tight text-slate-900 whitespace-nowrap">EjariClear RentCheck</span>
-                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">DUBAI PROPTECH</span>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-bold text-sm sm:text-lg tracking-tight text-slate-900 whitespace-nowrap">EjariClear RentCheck</span>
+                        <span class="hidden sm:inline-flex text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">DUBAI PROPTECH</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 hidden sm:block truncate">Decree 43/2013 Index Engine &amp; RDC Dossier Formatter</p>
+                    <p class="text-[11px] text-slate-500 hidden md:block truncate">Decree 43/2013 Index Engine &amp; RDC Dossier Formatter</p>
                 </div>
             </div>
 
-            <!-- Navigation Tabs -->
-            <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80 overflow-x-auto w-full md:w-auto max-w-full">
+            <!-- Desktop Navigation Tabs -->
+            <nav class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80">
                 <button type="button" id="tab-intake" onclick="switchTab('intake')" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-slate-900 shadow-sm shrink-0">
                     <i data-lucide="calculator" class="w-4 h-4 text-emerald-600"></i>
                     <span>Case Predictor &amp; Intake</span>
@@ -120,9 +130,13 @@
                 </button>
             </nav>
 
-            <!-- Active Account Status Pill -->
-            <div class="hidden lg:flex items-center gap-3 shrink-0">
-                <div class="text-right">
+            <!-- Mobile Credit Pill & Desktop Account Status -->
+            <div class="flex items-center gap-3 shrink-0">
+                <button type="button" onclick="switchTab('b2b')" class="md:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span id="mobile-credits-count">42</span> cr
+                </button>
+                <div class="hidden lg:block text-right">
                     <div class="text-xs font-semibold text-slate-800">Al Barsha Typing &amp; PRO LLC</div>
                     <div class="text-[11px] text-emerald-600 font-medium flex items-center justify-end gap-1">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -134,76 +148,76 @@
     </header>
 
     <!-- MAIN CONTENT CONTAINER -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <main class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8">
 
         <!-- ===================================================================== -->
         <!-- VIEW 1: DISPUTE PREDICTOR & CASE INTAKE                               -->
         <!-- ===================================================================== -->
-        <div id="view-intake" class="space-y-8">
+        <div id="view-intake" class="space-y-5 sm:space-y-8">
             
-            <!-- Top KPI / Quick Context Bar -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 no-print">
-                <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm flex items-center gap-4">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+            <!-- Mobile Horizontal Quick Cards / Desktop 3-Card KPI Bar -->
+            <div class="flex md:grid md:grid-cols-3 gap-3 sm:gap-4 overflow-x-auto pb-1 md:pb-0 no-print">
+                <div class="min-w-[240px] md:min-w-0 bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm flex items-center gap-3.5 shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
                         <i data-lucide="scale" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <div class="text-xs font-medium text-slate-500">Statutory Framework</div>
-                        <div class="text-sm font-bold text-slate-900">Dubai Decree No. 43 of 2013</div>
+                        <div class="text-[11px] font-medium text-slate-500">Statutory Framework</div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-900">Dubai Decree No. 43 of 2013</div>
                         <div class="text-[11px] text-slate-500">5-Slab RERA Rental Cap Engine</div>
                     </div>
                 </div>
-                <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm flex items-center gap-4">
-                    <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                <div class="min-w-[240px] md:min-w-0 bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm flex items-center gap-3.5 shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
                         <i data-lucide="bell-ring" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <div class="text-xs font-medium text-slate-500">Notice Compliance Rules</div>
-                        <div class="text-sm font-bold text-slate-900">90-Day Rent / 12-Mo Eviction</div>
+                        <div class="text-[11px] font-medium text-slate-500">Notice Compliance Rules</div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-900">90-Day Rent / 12-Mo Eviction</div>
                         <div class="text-[11px] text-slate-500">Art. 14 &amp; Art. 25(2) Audit</div>
                     </div>
                 </div>
-                <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm flex items-center gap-4">
-                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+                <div class="min-w-[240px] md:min-w-0 bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/90 shadow-sm flex items-center gap-3.5 shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
                         <i data-lucide="file-check-2" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <div class="text-xs font-medium text-slate-500">Administrative Output</div>
-                        <div class="text-sm font-bold text-slate-900">Bilingual RDC Case Dossier</div>
+                        <div class="text-[11px] font-medium text-slate-500">Administrative Output</div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-900">Bilingual RDC Case Dossier</div>
                         <div class="text-[11px] text-slate-500">English / العربية Print-Ready PDF</div>
                     </div>
                 </div>
             </div>
 
             <!-- Two-Column Workspace: Left Form, Right Live Engine & Bilingual Dossier -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
                 
                 <!-- LEFT COLUMN: INTAKE FORM (5 Cols) -->
                 <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden no-print">
-                    <div class="p-5 bg-slate-900 text-white flex flex-col gap-3">
+                    <div class="p-4 sm:p-5 bg-slate-900 text-white flex flex-col gap-3">
                         <div class="flex items-center justify-between">
                             <div>
-                                <h2 class="font-semibold text-base flex items-center gap-2">
+                                <h2 class="font-semibold text-sm sm:text-base flex items-center gap-2">
                                     <i data-lucide="file-text" class="w-4 h-4 text-emerald-400"></i>
                                     Case &amp; Ejari Intake Form
                                 </h2>
-                                <p class="text-xs text-slate-400 mt-0.5">Upload Ejari PDF/Image or choose a preset scenario</p>
+                                <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Upload Ejari PDF/Image or choose a preset scenario</p>
                             </div>
                         </div>
-                        <div class="flex flex-wrap gap-1.5 pt-1">
-                            <button type="button" onclick="applyPreset('overpriced_jvc')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 px-2.5 py-1 rounded-lg transition font-medium">
+                        <div class="flex gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+                            <button type="button" onclick="applyPreset('overpriced_jvc')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 px-2.5 py-1.5 rounded-lg transition font-medium shrink-0">
                                 Overpriced JVC Renewal
                             </button>
-                            <button type="button" onclick="applyPreset('whatsapp_eviction')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 px-2.5 py-1 rounded-lg transition font-medium">
+                            <button type="button" onclick="applyPreset('whatsapp_eviction')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 px-2.5 py-1.5 rounded-lg transition font-medium shrink-0">
                                 WhatsApp Eviction Audit
                             </button>
-                            <button type="button" onclick="applyPreset('marina_fair')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 px-2.5 py-1 rounded-lg transition font-medium">
+                            <button type="button" onclick="applyPreset('marina_fair')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 px-2.5 py-1.5 rounded-lg transition font-medium shrink-0">
                                 Marina Fair Slab
                             </button>
                         </div>
                     </div>
 
-                    <form id="ejari-form" class="p-5 space-y-5" onsubmit="handleCalculate(event)">
+                    <form id="ejari-form" class="p-4 sm:p-5 space-y-5" onsubmit="handleCalculate(event)">
                         
                         <!-- 1. Ejari PDF / Image Upload & AI OCR Extraction -->
                         <div>
@@ -216,7 +230,7 @@
                                     <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center">
                                         <i data-lucide="upload-cloud" class="w-5 h-5"></i>
                                     </div>
-                                    <p class="text-xs font-medium text-slate-700">Drag &amp; drop or click to upload Ejari PDF/Photo</p>
+                                    <p class="text-xs font-medium text-slate-700">Tap or drop to upload Ejari PDF/Photo</p>
                                     <p class="text-[11px] text-slate-400">Simulated OCR extracts Ejari No., Area, Rent &amp; Expiry</p>
                                 </div>
                                 <div id="upload-status" class="hidden flex items-center justify-between text-left bg-white p-2.5 rounded-lg border border-emerald-200">
@@ -227,7 +241,7 @@
                                             <p id="ocr-badge" class="text-[10px] text-emerald-600 font-medium">✓ AI OCR Verified &amp; Pre-filled</p>
                                         </div>
                                     </div>
-                                    <button type="button" onclick="clearFile(event)" class="text-slate-400 hover:text-rose-500 p-1">
+                                    <button type="button" onclick="clearFile(event)" class="text-slate-400 hover:text-rose-500 p-1.5">
                                         <i data-lucide="x" class="w-4 h-4"></i>
                                     </button>
                                 </div>
@@ -238,11 +252,11 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-medium text-slate-700 mb-1">Tenant / Applicant Name</label>
-                                <input type="text" id="tenant-name" required placeholder="e.g., Tariq Al Mansoori" value="Tariq Al Mansoori" oninput="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none">
+                                <input type="text" id="tenant-name" required placeholder="e.g., Tariq Al Mansoori" value="Tariq Al Mansoori" oninput="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none">
                             </div>
                             <div>
                                 <label class="block text-xs font-medium text-slate-700 mb-1">Ejari Contract Number</label>
-                                <input type="text" id="ejari-number" required placeholder="e.g., 0120250914004812" value="0120250914004812" oninput="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none">
+                                <input type="text" id="ejari-number" required placeholder="e.g., 0120250914004812" value="0120250914004812" oninput="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none">
                             </div>
                         </div>
 
@@ -254,7 +268,7 @@
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <div class="sm:col-span-3">
                                     <label class="block text-xs font-medium text-slate-700 mb-1">Dubai Community / Area</label>
-                                    <select id="property-area" onchange="updateBenchmarkPreview()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    <select id="property-area" onchange="updateBenchmarkPreview()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
                                         <option value="Dubai Marina">Dubai Marina</option>
                                         <option value="Downtown Dubai">Downtown Dubai</option>
                                         <option value="Jumeirah Village Circle (JVC)" selected>Jumeirah Village Circle (JVC)</option>
@@ -266,14 +280,14 @@
                                 </div>
                                 <div>
                                     <label class="block text-xs font-medium text-slate-700 mb-1">Property Type</label>
-                                    <select id="property-type" onchange="updateBenchmarkPreview()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    <select id="property-type" onchange="updateBenchmarkPreview()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
                                         <option value="Apartment" selected>Apartment</option>
                                         <option value="Villa">Villa / Townhouse</option>
                                     </select>
                                 </div>
                                 <div class="sm:col-span-2">
                                     <label class="block text-xs font-medium text-slate-700 mb-1">Bedrooms / Configuration</label>
-                                    <select id="bedrooms" onchange="updateBenchmarkPreview()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    <select id="bedrooms" onchange="updateBenchmarkPreview()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
                                         <option value="Studio">Studio</option>
                                         <option value="1 BR" selected>1 BR</option>
                                         <option value="2 BR">2 BR</option>
@@ -295,7 +309,7 @@
                                 </div>
                                 <div class="flex items-center gap-2">
                                     <span class="text-xs font-bold text-slate-500">AED</span>
-                                    <input type="number" id="market-avg-input" min="10000" step="1000" value="78000" oninput="livePreviewSync()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    <input type="number" id="market-avg-input" inputmode="numeric" min="10000" step="1000" value="78000" oninput="livePreviewSync()" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
                                     <span class="text-[11px] text-slate-400 shrink-0">/ yr</span>
                                 </div>
                             </div>
@@ -309,17 +323,17 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label class="block text-xs font-medium text-slate-700 mb-1">Current Annual Rent (AED)</label>
-                                    <input type="number" id="current-rent" required min="5000" step="500" value="65000" oninput="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    <input type="number" id="current-rent" inputmode="numeric" required min="5000" step="500" value="65000" oninput="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-medium text-slate-700 mb-1">Proposed Renewal Rent (AED)</label>
-                                    <input type="number" id="proposed-rent" required min="5000" step="500" value="80000" oninput="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    <input type="number" id="proposed-rent" inputmode="numeric" required min="5000" step="500" value="80000" oninput="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
                                 </div>
                                 <div class="sm:col-span-2">
                                     <label class="block text-xs font-medium text-slate-700 mb-1">Rent Revision Notice Lead Time (Days Before Expiry)</label>
                                     <div class="flex items-center gap-3">
-                                        <input type="number" id="rent-notice-days" required min="0" max="365" value="62" oninput="livePreviewSync()" class="w-28 rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
-                                        <span class="text-xs text-slate-500">days prior to expiry (Flagged if <strong>&lt; 90 days</strong>)</span>
+                                        <input type="number" id="rent-notice-days" inputmode="numeric" required min="0" max="365" value="62" oninput="livePreviewSync()" class="w-28 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
+                                        <span class="text-xs text-slate-500">days prior (Flagged if <strong>&lt; 90 days</strong>)</span>
                                     </div>
                                 </div>
                             </div>
@@ -333,7 +347,7 @@
                             <div class="space-y-3">
                                 <div>
                                     <label class="block text-xs font-medium text-slate-700 mb-1">Eviction Notice Served?</label>
-                                    <select id="eviction-served" onchange="toggleEvictionDetails(); livePreviewSync();" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    <select id="eviction-served" onchange="toggleEvictionDetails(); livePreviewSync();" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
                                         <option value="no">No Eviction Notice Served</option>
                                         <option value="yes" selected>Yes — Landlord Served Eviction Notice</option>
                                     </select>
@@ -342,7 +356,7 @@
                                 <div id="eviction-details-box" class="bg-amber-50/60 border border-amber-200/80 rounded-xl p-3.5 space-y-3">
                                     <div>
                                         <label class="block text-xs font-medium text-slate-700 mb-1">Delivery Channel</label>
-                                        <select id="eviction-channel" onchange="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                                        <select id="eviction-channel" onchange="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
                                             <option value="Notary Public">Notary Public (Valid Formal Channel)</option>
                                             <option value="Registered Mail">Registered Mail (Valid Formal Channel)</option>
                                             <option value="WhatsApp / Email / SMS" selected>WhatsApp / Email / SMS (Flagged Informal Channel)</option>
@@ -352,11 +366,11 @@
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                         <div>
                                             <label class="block text-xs font-medium text-slate-700 mb-1">Notice Duration (Months)</label>
-                                            <input type="number" id="eviction-months" min="0" max="24" value="12" oninput="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                                            <input type="number" id="eviction-months" inputmode="numeric" min="0" max="24" value="12" oninput="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
                                         </div>
                                         <div>
                                             <label class="block text-xs font-medium text-slate-700 mb-1">Stated Ground / Reason</label>
-                                            <select id="eviction-reason" onchange="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                                            <select id="eviction-reason" onchange="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
                                                 <option value="Owner / First-Degree Relative Personal Use">Owner / First-Degree Relative Personal Use</option>
                                                 <option value="Sale of Property">Sale of Property</option>
                                                 <option value="Major Renovation / Demolition">Major Renovation / Demolition</option>
@@ -369,9 +383,9 @@
                         </div>
 
                         <!-- Submit CTA -->
-                        <button type="submit" class="w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                        <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
                             <i data-lucide="sparkles" class="w-4 h-4"></i>
-                            <span>Generate &amp; Save RDC Summary (-1 PRO Credit)</span>
+                            <span>Generate &amp; Save RDC Summary (-1 Credit)</span>
                         </button>
                     </form>
                 </div>
@@ -380,38 +394,38 @@
                 <div class="lg:col-span-7 space-y-6">
                     
                     <!-- Live Calculation Snapshot Card -->
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-5 sm:space-y-6">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
                             <div>
                                 <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Live Decree No. 43 of 2013 Engine</span>
-                                <h3 class="text-lg font-bold text-slate-900 mt-0.5">Statistical Cap &amp; Overcharge Exposure</h3>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">Statistical Cap &amp; Overcharge Exposure</h3>
                             </div>
-                            <button type="button" onclick="switchTab('summary')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition self-start sm:self-auto">
+                            <button type="button" onclick="switchTab('summary')" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition w-full sm:w-auto">
                                 <i data-lucide="file-text" class="w-4 h-4 text-emerald-400"></i>
                                 <span>Open Full EN/AR Summary</span>
                             </button>
                         </div>
 
                         <!-- Key Metrics Grid -->
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                            <div class="bg-slate-50 p-3 sm:p-3.5 rounded-xl border border-slate-200/80">
                                 <div class="text-[11px] font-medium text-slate-500">Below Market Avg</div>
-                                <div id="live-pct-below" class="text-lg font-extrabold text-slate-900 mt-0.5">16.67%</div>
+                                <div id="live-pct-below" class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">16.67%</div>
                                 <div id="live-slab-label" class="text-[11px] font-semibold text-emerald-700 mt-0.5">5% Max Slab</div>
                             </div>
-                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                            <div class="bg-slate-50 p-3 sm:p-3.5 rounded-xl border border-slate-200/80">
                                 <div class="text-[11px] font-medium text-slate-500">Max Legal Renewal</div>
-                                <div id="live-max-rent" class="text-lg font-extrabold text-emerald-700 mt-0.5">AED 68,250</div>
+                                <div id="live-max-rent" class="text-base sm:text-lg font-extrabold text-emerald-700 mt-0.5">AED 68,250</div>
                                 <div class="text-[11px] text-slate-500 mt-0.5">Permitted cap/yr</div>
                             </div>
-                            <div class="bg-rose-50/70 p-3.5 rounded-xl border border-rose-200/80">
+                            <div class="bg-rose-50/70 p-3 sm:p-3.5 rounded-xl border border-rose-200/80">
                                 <div class="text-[11px] font-medium text-rose-700">Overcharge Exposure</div>
-                                <div id="live-overcharge" class="text-lg font-extrabold text-rose-700 mt-0.5">AED 11,750</div>
+                                <div id="live-overcharge" class="text-base sm:text-lg font-extrabold text-rose-700 mt-0.5">AED 11,750</div>
                                 <div class="text-[11px] text-rose-600 mt-0.5">Above legal ceiling</div>
                             </div>
-                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                            <div class="bg-slate-50 p-3 sm:p-3.5 rounded-xl border border-slate-200/80">
                                 <div class="text-[11px] font-medium text-slate-500">Dispute Likelihood</div>
-                                <div id="live-dispute-score" class="text-lg font-extrabold text-slate-900 mt-0.5">88% High</div>
+                                <div id="live-dispute-score" class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">88% High</div>
                                 <div id="live-risk-tier" class="text-[11px] font-medium text-slate-500 mt-0.5">Tenant-favorable</div>
                             </div>
                         </div>
@@ -419,7 +433,7 @@
                         <!-- Interactive Visual Slab Bar Chart -->
                         <div class="space-y-2.5">
                             <div class="flex items-center justify-between text-xs font-bold text-slate-800">
-                                <span>Decree No. 43 of 2013 Slab Bar Chart (% Below RERA Average &rarr; Max Cap)</span>
+                                <span>Decree No. 43 of 2013 Slab Bar Chart</span>
                                 <span class="text-[11px] font-normal text-slate-500">Active slab highlighted</span>
                             </div>
                             <div id="live-slab-chart" class="space-y-2">
@@ -443,28 +457,28 @@
         <!-- ===================================================================== -->
         <!-- VIEW 2: RDC CASE SUMMARY (BILINGUAL EN / AR PRINTABLE DOSSIER)        -->
         <!-- ===================================================================== -->
-        <div id="view-summary" class="hidden space-y-6">
+        <div id="view-summary" class="hidden space-y-5 sm:space-y-6">
             
             <!-- Action Toolbar -->
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
+            <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                    <span class="text-sm font-semibold text-slate-800">Rental Dispute Center (RDC) Administrative Case Summary</span>
+                    <span class="text-xs sm:text-sm font-semibold text-slate-800">RDC Administrative Case Summary</span>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="copyCaseSummaryText()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+                    <button type="button" onclick="copyCaseSummaryText()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
                         <i data-lucide="copy" class="w-4 h-4"></i>
-                        <span>Copy Summary</span>
+                        <span>Copy</span>
                     </button>
-                    <button type="button" onclick="downloadSummaryTxt()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+                    <button type="button" onclick="downloadSummaryTxt()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
                         <i data-lucide="file-down" class="w-4 h-4"></i>
-                        <span>Download .TXT</span>
+                        <span>.TXT</span>
                     </button>
-                    <button type="button" onclick="downloadPDF()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition shadow-sm">
+                    <button type="button" onclick="downloadPDF()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition shadow-sm">
                         <i data-lucide="download" class="w-4 h-4"></i>
-                        <span>Download Bilingual PDF</span>
+                        <span>PDF</span>
                     </button>
-                    <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                    <button type="button" onclick="window.print()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
                         <i data-lucide="printer" class="w-4 h-4 text-emerald-400"></i>
                         <span>Print</span>
                     </button>
@@ -474,7 +488,7 @@
             <!-- ================================================================= -->
             <!-- PRINTABLE BILINGUAL RDC ADMINISTRATIVE CASE SUMMARY               -->
             <!-- ================================================================= -->
-            <div id="printable-dossier" class="bg-white rounded-2xl border border-slate-200 shadow-md p-6 sm:p-8 space-y-6">
+            <div id="printable-dossier" class="bg-white rounded-2xl border border-slate-200 shadow-md p-4 sm:p-8 space-y-6">
                 
                 <!-- Dossier Header (Bilingual) -->
                 <div class="border-b-2 border-slate-900 pb-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -483,13 +497,13 @@
                             <span class="px-2 py-0.5 bg-slate-900 text-white text-[10px] font-bold tracking-widest uppercase rounded">EjariClear RentCheck PRO</span>
                             <span class="text-xs text-slate-500 font-mono" id="dossier-ref">REF: RDC-2026-8841</span>
                         </div>
-                        <h1 class="text-lg sm:text-xl font-bold text-slate-900 mt-1.5">
+                        <h1 class="text-base sm:text-xl font-bold text-slate-900 mt-1.5">
                             Rental Dispute Center (RDC) Administrative Case Summary
                         </h1>
                         <p class="text-xs text-slate-500">Statistical Assessment &amp; Decree No. 43 of 2013 Compliance Audit</p>
                     </div>
-                    <div class="text-right font-arabic sm:border-r-2 sm:border-emerald-600 sm:pr-4">
-                        <div class="text-base sm:text-lg font-bold text-slate-900">ملخص إداري لملف منازعة إيجارية</div>
+                    <div class="text-right font-arabic sm:border-r-2 sm:border-emerald-600 sm:pr-4 w-full sm:w-auto">
+                        <div class="text-sm sm:text-lg font-bold text-slate-900">ملخص إداري لملف منازعة إيجارية</div>
                         <div class="text-xs text-slate-600">تقييم إحصائي وفقاً للمرسوم رقم (43) لسنة 2013</div>
                         <div class="text-[11px] text-slate-400 mt-0.5" id="dossier-date">التاريخ: 28 نوفمبر 2026</div>
                     </div>
@@ -503,14 +517,14 @@
                                 STRONG TENANT POSITION (88% STATISTICAL ALIGNMENT)
                             </span>
                         </div>
-                        <h3 id="outcome-headline" class="font-bold text-slate-900 text-base">
+                        <h3 id="outcome-headline" class="font-bold text-slate-900 text-sm sm:text-base">
                             Proposed Rent Increase &amp; Eviction Notice Contain Statutory Deficiencies
                         </h3>
                         <p id="outcome-subtext" class="text-xs text-slate-600">
                             Landlord demanded +23.1% (AED 80,000) vs. Maximum Legal Cap of +5.0% (AED 68,250).
                         </p>
                     </div>
-                    <div class="bg-white px-4 py-2.5 rounded-xl border border-emerald-200 text-center shrink-0">
+                    <div class="bg-white px-4 py-2.5 rounded-xl border border-emerald-200 text-center shrink-0 w-full sm:w-auto">
                         <div class="text-[10px] uppercase font-bold text-slate-400">Annual Overcharge Exposure</div>
                         <div id="potential-savings" class="text-lg font-extrabold text-emerald-700">AED 11,750</div>
                     </div>
@@ -523,21 +537,21 @@
                             <span>1. Contract &amp; Property Details</span>
                             <span class="font-arabic">بيانات العقد والعقار</span>
                         </div>
-                        <div class="flex justify-between">
+                        <div class="flex justify-between gap-2">
                             <span class="text-slate-500">Applicant / المستأجر:</span>
-                            <span id="out-tenant" class="font-semibold text-slate-900">Tariq Al Mansoori</span>
+                            <span id="out-tenant" class="font-semibold text-slate-900 text-right">Tariq Al Mansoori</span>
                         </div>
-                        <div class="flex justify-between">
+                        <div class="flex justify-between gap-2">
                             <span class="text-slate-500">Ejari No. / رقم إيجاري:</span>
-                            <span id="out-ejari" class="font-mono font-semibold text-slate-900">0120250914004812</span>
+                            <span id="out-ejari" class="font-mono font-semibold text-slate-900 text-right">0120250914004812</span>
                         </div>
-                        <div class="flex justify-between">
+                        <div class="flex justify-between gap-2">
                             <span class="text-slate-500">Location / المنطقة:</span>
-                            <span id="out-location" class="font-semibold text-slate-900">Jumeirah Village Circle (JVC)</span>
+                            <span id="out-location" class="font-semibold text-slate-900 text-right">Jumeirah Village Circle (JVC)</span>
                         </div>
-                        <div class="flex justify-between">
+                        <div class="flex justify-between gap-2">
                             <span class="text-slate-500">Unit Type / نوع الوحدة:</span>
-                            <span id="out-unit" class="font-semibold text-slate-900">Apartment • 1 BR</span>
+                            <span id="out-unit" class="font-semibold text-slate-900 text-right">Apartment • 1 BR</span>
                         </div>
                     </div>
 
@@ -546,21 +560,21 @@
                             <span>2. Decree 43/2013 Slab Calculation</span>
                             <span class="font-arabic">حساب مؤشر الإيجارات</span>
                         </div>
-                        <div class="flex justify-between">
+                        <div class="flex justify-between gap-2">
                             <span class="text-slate-500">Current Rent / الإيجار الحالي:</span>
-                            <span id="out-current-rent" class="font-semibold text-slate-900">AED 65,000</span>
+                            <span id="out-current-rent" class="font-semibold text-slate-900 text-right">AED 65,000</span>
                         </div>
-                        <div class="flex justify-between">
+                        <div class="flex justify-between gap-2">
                             <span class="text-slate-500">RERA Market Avg / متوسط السوق:</span>
-                            <span id="out-market-avg" class="font-semibold text-slate-900">AED 78,000</span>
+                            <span id="out-market-avg" class="font-semibold text-slate-900 text-right">AED 78,000</span>
                         </div>
-                        <div class="flex justify-between">
+                        <div class="flex justify-between gap-2">
                             <span class="text-slate-500">Variance Below Avg / نسبة النقص:</span>
-                            <span id="out-variance" class="font-bold text-blue-700">16.67% Below Market</span>
+                            <span id="out-variance" class="font-bold text-blue-700 text-right">16.67% Below Market</span>
                         </div>
-                        <div class="flex justify-between">
+                        <div class="flex justify-between gap-2">
                             <span class="text-slate-500">Permitted Slab / الزيادة المسموحة:</span>
-                            <span id="out-allowed-slab" class="font-bold text-emerald-700">5% (Max AED 68,250)</span>
+                            <span id="out-allowed-slab" class="font-bold text-emerald-700 text-right">5% (Max AED 68,250)</span>
                         </div>
                     </div>
                 </div>
@@ -568,7 +582,7 @@
                 <!-- Decree No. 43 of 2013 Visual Slab Reference -->
                 <div class="space-y-2">
                     <div class="flex justify-between items-center text-xs font-bold text-slate-800">
-                        <span>3. Statutory Slab Matrix (Dubai Decree No. 43 of 2013, Article 1)</span>
+                        <span>3. Statutory Slab Matrix (Decree No. 43 of 2013)</span>
                         <span class="font-arabic">جدول نسب الزيادة القانونية</span>
                     </div>
                     <div class="grid grid-cols-5 gap-1.5 text-center text-[11px]" id="slab-visualizer">
@@ -629,19 +643,19 @@
                         <span class="font-arabic">قائمة التحقق الإدارية لتجهيز الملف</span>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
-                        <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200/70">
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-slate-200/70">
                             <input type="checkbox" checked class="rounded text-emerald-600">
                             <span>Ejari Certificate &amp; Tenancy Contract Copy</span>
                         </label>
-                        <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200/70">
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-slate-200/70">
                             <input type="checkbox" checked class="rounded text-emerald-600">
-                            <span>Emirates ID / Passport &amp; Trade License (if corporate)</span>
+                            <span>Emirates ID / Passport &amp; Trade License</span>
                         </label>
-                        <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200/70">
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-slate-200/70">
                             <input type="checkbox" checked class="rounded text-emerald-600">
-                            <span>DEWA Bill / Title Deed / Notice Proof Screenshots</span>
+                            <span>DEWA Bill / Title Deed / Notice Proof</span>
                         </label>
-                        <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200/70">
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-slate-200/70">
                             <input type="checkbox" checked class="rounded text-emerald-600">
                             <span>RERA Rental Index Valuation Reference</span>
                         </label>
@@ -660,19 +674,19 @@
         <!-- ===================================================================== -->
         <!-- VIEW 3: B2B PRO TYPING CENTER PORTAL (AED 999 / MONTH)                -->
         <!-- ===================================================================== -->
-        <div id="view-b2b" class="hidden space-y-6">
+        <div id="view-b2b" class="hidden space-y-5 sm:space-y-6">
             
             <!-- Subscription & Credit Management Header -->
-            <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 rounded-2xl p-6 text-white shadow-md flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
                 <div class="space-y-1.5">
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                         <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                             PRO TYPING CENTER B2B PLAN
                         </span>
                         <span class="text-xs text-slate-300">TRN: 100492817400003</span>
                     </div>
-                    <h2 class="text-2xl font-bold">Al Barsha Typing &amp; PRO Services LLC</h2>
-                    <p class="text-sm text-slate-300">
+                    <h2 class="text-lg sm:text-2xl font-bold">Al Barsha Typing &amp; PRO Services LLC</h2>
+                    <p class="text-xs sm:text-sm text-slate-300">
                         Active Commercial Subscription: <strong class="text-white">AED 999 / month</strong> (Includes 50 Bilingual RDC Dossier Credits + White-Label PDF Export)
                     </p>
                 </div>
@@ -680,7 +694,7 @@
                 <div class="flex flex-wrap items-center gap-4 bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/15 w-full lg:w-auto justify-between">
                     <div>
                         <div class="text-xs text-slate-300">Available Monthly Credits</div>
-                        <div class="text-2xl font-extrabold text-emerald-400">
+                        <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">
                             <span id="b2b-credits-display">42</span> <span class="text-sm font-normal text-slate-300">/ 50</span>
                         </div>
                     </div>
@@ -690,51 +704,51 @@
                         <div class="text-sm font-semibold text-white">Dec 28, 2026</div>
                         <div class="text-[11px] text-emerald-300">AED 999.00 (5% VAT Incl.)</div>
                     </div>
-                    <button type="button" onclick="topUpCredits()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-sm">
+                    <button type="button" onclick="topUpCredits()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-sm">
                         + Top Up 25 Credits (AED 399)
                     </button>
                 </div>
             </div>
 
             <!-- B2B Analytics Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                    <div class="text-xs font-medium text-slate-500">Dossiers Generated (Nov)</div>
-                    <div class="text-2xl font-bold text-slate-900 mt-1" id="b2b-total-cases">8</div>
-                    <div class="text-xs text-emerald-600 font-medium mt-1">+3 vs. last week</div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="text-[11px] sm:text-xs font-medium text-slate-500">Dossiers Generated (Nov)</div>
+                    <div class="text-xl sm:text-2xl font-bold text-slate-900 mt-1" id="b2b-total-cases">8</div>
+                    <div class="text-[11px] text-emerald-600 font-medium mt-1">+3 vs. last week</div>
                 </div>
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                    <div class="text-xs font-medium text-slate-500">Avg. Typing Center Fee Charged</div>
-                    <div class="text-2xl font-bold text-slate-900 mt-1">AED 250</div>
-                    <div class="text-xs text-slate-500 mt-1">Per bilingual RDC preparation</div>
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="text-[11px] sm:text-xs font-medium text-slate-500">Avg. Typing Center Fee</div>
+                    <div class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">AED 250</div>
+                    <div class="text-[11px] text-slate-500 mt-1">Per bilingual RDC prep</div>
                 </div>
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                    <div class="text-xs font-medium text-slate-500">Est. Center Revenue (Nov)</div>
-                    <div class="text-2xl font-bold text-emerald-700 mt-1" id="b2b-revenue">AED 2,000</div>
-                    <div class="text-xs text-emerald-600 font-medium mt-1">2.0x ROI on AED 999 plan</div>
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="text-[11px] sm:text-xs font-medium text-slate-500">Est. Center Revenue (Nov)</div>
+                    <div class="text-xl sm:text-2xl font-bold text-emerald-700 mt-1" id="b2b-revenue">AED 2,000</div>
+                    <div class="text-[11px] text-emerald-600 font-medium mt-1">2.0x ROI on AED 999 plan</div>
                 </div>
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                    <div class="text-xs font-medium text-slate-500">Invalid Evictions Flagged</div>
-                    <div class="text-2xl font-bold text-amber-600 mt-1">62.5%</div>
-                    <div class="text-xs text-slate-500 mt-1">WhatsApp / Non-Notarized notices</div>
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="text-[11px] sm:text-xs font-medium text-slate-500">Invalid Evictions Flagged</div>
+                    <div class="text-xl sm:text-2xl font-bold text-amber-600 mt-1">62.5%</div>
+                    <div class="text-[11px] text-slate-500 mt-1">WhatsApp / Non-Notarized</div>
                 </div>
             </div>
 
             <!-- Client Case Ledger Table -->
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <div class="p-5 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
                     <div>
-                        <h3 class="font-bold text-slate-900 text-base">PRO Client Case Register</h3>
+                        <h3 class="font-bold text-slate-900 text-sm sm:text-base">PRO Client Case Register</h3>
                         <p class="text-xs text-slate-500">Search, filter, or reload any saved dossier back into the Case Predictor</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <input type="text" id="b2b-search" oninput="renderB2BLedger()" placeholder="Search client, Ejari, or area..." class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
-                        <select id="b2b-filter" onchange="renderB2BLedger()" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                        <input type="text" id="b2b-search" oninput="renderB2BLedger()" placeholder="Search client, Ejari, or area..." class="w-full sm:w-auto rounded-xl border border-slate-300 px-3 py-2 text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
+                        <select id="b2b-filter" onchange="renderB2BLedger()" class="rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
                             <option value="all">All Cases</option>
                             <option value="violation">Flags / Violations</option>
                             <option value="compliant">Compliant / Fair</option>
                         </select>
-                        <button type="button" onclick="switchTab('intake')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">
+                        <button type="button" onclick="switchTab('intake')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">
                             <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                             <span>New Case</span>
                         </button>
@@ -793,8 +807,26 @@
 
     </main>
 
+    <!-- Mobile App Bottom Navigation Bar (Thumb-Friendly) -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 safe-bottom no-print">
+        <div class="grid grid-cols-3 h-14 px-2">
+            <button type="button" id="m-tab-intake" onclick="switchTab('intake')" class="flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold text-emerald-700 bg-emerald-50/80 my-1">
+                <i data-lucide="calculator" class="w-4 h-4"></i>
+                <span>Predictor</span>
+            </button>
+            <button type="button" id="m-tab-summary" onclick="switchTab('summary')" class="flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium text-slate-600 my-1">
+                <i data-lucide="file-badge-2" class="w-4 h-4"></i>
+                <span>EN/AR File</span>
+            </button>
+            <button type="button" id="m-tab-b2b" onclick="switchTab('b2b')" class="flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium text-slate-600 my-1">
+                <i data-lucide="building-2" class="w-4 h-4"></i>
+                <span>PRO Portal</span>
+            </button>
+        </div>
+    </nav>
+
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 no-print">
+    <div id="toast" class="fixed bottom-20 md:bottom-5 right-4 sm:right-5 z-50 hidden transform transition-all duration-300 no-print">
         <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-3 text-xs font-medium">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
             <span id="toast-message">Action completed</span>
@@ -825,7 +857,7 @@
                 </p>
             </div>
             <div class="pt-2 flex justify-end">
-                <button type="button" onclick="closeDisclaimerModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
+                <button type="button" onclick="closeDisclaimerModal()" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
                     Acknowledge &amp; Continue
                 </button>
             </div>
@@ -835,6 +867,11 @@
     <script>
         // Initialize Lucide icons
         lucide.createIcons();
+
+        // Detect standalone PWA mode for app-specific styling
+        if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
+            document.body.classList.add("pwa-standalone");
+        }
 
         // ---------------------------------------------------------------------
         // 1. SIMULATED DUBAI RERA BENCHMARK DATABASE (AED / YEAR)
@@ -879,7 +916,6 @@
             { ref: "RDC-2026-8828", client: "Elena Rostova", ejari: "0120250602001875", area: "Dubai Hills Estate", propType: "Villa", bedrooms: "4+ BR / Villa", marketAvg: 490000, current: 320000, proposed: 380000, rentNoticeDays: 120, evictionServed: true, evictionChannel: "WhatsApp / Email / SMS", evictionMonths: 6, evictionReason: "Sale of Property", cap: "15% (AED 368,000)", flag: "WhatsApp + <12m Eviction Notice", hasViolation: true }
         ];
 
-        // Format currency helper
         function formatAED(num) {
             return "AED " + Math.round(num).toLocaleString("en-US");
         }
@@ -891,7 +927,6 @@
             return reraBenchmarks[area]?.[type]?.[br] || 80000;
         }
 
-        // Update benchmark input when area/type/bedrooms change
         function updateBenchmarkPreview() {
             const avg = getPresetMarketAvg();
             document.getElementById("market-avg-input").value = avg;
@@ -904,7 +939,6 @@
             showToast("Reset RERA benchmark to community preset.");
         }
 
-        // Toggle Eviction Notice fields
         function toggleEvictionDetails() {
             const served = document.getElementById("eviction-served").value;
             const box = document.getElementById("eviction-details-box");
@@ -915,7 +949,6 @@
             }
         }
 
-        // Drag and drop handlers for Ejari upload
         function handleDragOver(e) {
             e.preventDefault();
             document.getElementById("drop-zone").classList.add("border-emerald-500", "bg-emerald-50/40");
@@ -935,7 +968,6 @@
             }
         }
 
-        // Handle simulated Ejari PDF/Image OCR Extraction
         function handleFileUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -961,7 +993,6 @@
             document.getElementById("upload-status").classList.add("hidden");
         }
 
-        // Sample Case Presets
         function applyPreset(presetKey) {
             if (presetKey === "overpriced_jvc") {
                 document.getElementById("tenant-name").value = "Tariq Al Mansoori";
@@ -1140,7 +1171,7 @@
             };
         }
 
-        function renderLiveSlabChart(allowedIncreasePct, pctBelowMarket) {
+        function renderLiveSlabChart(allowedIncreasePct) {
             const slabs = [
                 { pct: 0, label: "≤ 10% below (or ≥ avg)", capText: "0% Max" },
                 { pct: 5, label: "10.01% – 20% below avg", capText: "5% Max" },
@@ -1177,7 +1208,7 @@
             document.getElementById("live-dispute-score").textContent = hasViolations ? `${c.disputeScore}% High` : "Low / Fair";
             document.getElementById("live-risk-tier").textContent = hasViolations ? "Strong statutory flags" : "Within index cap";
 
-            renderLiveSlabChart(c.allowedIncreasePct, c.pctBelowMarket);
+            renderLiveSlabChart(c.allowedIncreasePct);
 
             document.getElementById("live-audit-list").innerHTML = c.flags.map(f => {
                 const badgeClass = f.type === "violation"
@@ -1317,7 +1348,7 @@
 
             renderB2BLedger();
             switchTab("summary");
-            showToast(`Saved ${refId} & deducted 1 PRO credit (${creditsRemaining} left).`);
+            showToast(`Saved ${refId} & deducted 1 credit (${creditsRemaining} left).`);
         }
 
         // ---------------------------------------------------------------------
@@ -1325,6 +1356,7 @@
         // ---------------------------------------------------------------------
         function updateCreditCounters() {
             document.getElementById("header-credits-count").textContent = creditsRemaining;
+            document.getElementById("mobile-credits-count").textContent = creditsRemaining;
             document.getElementById("b2b-credits-display").textContent = creditsRemaining;
             const totalGenerated = Math.max(8, 50 - creditsRemaining);
             document.getElementById("b2b-total-cases").textContent = totalGenerated;
@@ -1468,8 +1500,15 @@
             const tabSummary = document.getElementById("tab-summary");
             const tabB2b = document.getElementById("tab-b2b");
 
+            const mTabIntake = document.getElementById("m-tab-intake");
+            const mTabSummary = document.getElementById("m-tab-summary");
+            const mTabB2b = document.getElementById("m-tab-b2b");
+
             const activeCls = "flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-slate-900 shadow-sm shrink-0";
             const inactiveCls = "flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 shrink-0";
+
+            const mActiveCls = "flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold text-emerald-700 bg-emerald-50/80 my-1";
+            const mInactiveCls = "flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium text-slate-600 my-1";
 
             intakeView.classList.add("hidden");
             summaryView.classList.add("hidden");
@@ -1479,16 +1518,24 @@
             tabSummary.className = inactiveCls;
             tabB2b.className = inactiveCls;
 
+            mTabIntake.className = mInactiveCls;
+            mTabSummary.className = mInactiveCls;
+            mTabB2b.className = mInactiveCls;
+
             if (tabName === "intake") {
                 intakeView.classList.remove("hidden");
                 tabIntake.className = activeCls;
+                mTabIntake.className = mActiveCls;
             } else if (tabName === "summary") {
                 summaryView.classList.remove("hidden");
                 tabSummary.className = activeCls;
+                mTabSummary.className = mActiveCls;
             } else if (tabName === "b2b") {
                 b2bView.classList.remove("hidden");
                 tabB2b.className = activeCls;
+                mTabB2b.className = mActiveCls;
             }
+            window.scrollTo({ top: 0, behavior: "smooth" });
             lucide.createIcons();
         }
 
@@ -1511,7 +1558,6 @@
             }, 3500);
         }
 
-        // Initial render on page load (without deducting a credit)
         window.addEventListener("DOMContentLoaded", () => {
             updateBenchmarkPreview();
             renderB2BLedger();
