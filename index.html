@@ -71,7 +71,7 @@
 
     <!-- Top Mandatory Regulatory & Administrative Disclaimer Banner -->
     <div class="bg-slate-900 text-slate-200 text-xs py-2.5 px-4 border-b border-slate-800 no-print">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
             <div class="flex items-start sm:items-center gap-2">
                 <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 uppercase tracking-wider shrink-0">
                     Administrative Tool Only
@@ -80,7 +80,7 @@
                     <strong>Disclaimer:</strong> EjariClear RentCheck is strictly an administrative document-formatting and statistical prediction tool. It is <strong>not a law firm</strong>, does not provide legal representation, and offers administrative typing assistance modeled on <strong>Dubai Decree No. 43 of 2013</strong> &amp; Law No. 26 of 2007.
                 </p>
             </div>
-            <button onclick="openDisclaimerModal()" class="text-emerald-400 hover:text-emerald-300 underline font-medium shrink-0">
+            <button type="button" onclick="openDisclaimerModal()" class="text-emerald-400 hover:text-emerald-300 underline font-medium shrink-0">
                 Full Compliance Notice
             </button>
         </div>
@@ -88,32 +88,32 @@
 
     <!-- Main Navigation Header -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2.5 md:py-0 md:h-16 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
             <!-- Brand -->
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-900 to-emerald-900 flex items-center justify-center text-white shadow-sm">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-900 to-emerald-900 flex items-center justify-center text-white shadow-sm shrink-0">
                     <i data-lucide="shield-check" class="w-6 h-6 text-emerald-400"></i>
                 </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="font-bold text-lg tracking-tight text-slate-900">EjariClear RentCheck</span>
-                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">DUBAI PROPTECH</span>
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="font-bold text-base sm:text-lg tracking-tight text-slate-900 whitespace-nowrap">EjariClear RentCheck</span>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">DUBAI PROPTECH</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 hidden sm:block">Decree 43/2013 Index Engine &amp; RDC Dossier Formatter</p>
+                    <p class="text-[11px] text-slate-500 hidden sm:block truncate">Decree 43/2013 Index Engine &amp; RDC Dossier Formatter</p>
                 </div>
             </div>
 
             <!-- Navigation Tabs -->
-            <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80 overflow-x-auto max-w-full">
-                <button id="tab-intake" onclick="switchTab('intake')" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-slate-900 shadow-sm shrink-0">
+            <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80 overflow-x-auto w-full md:w-auto max-w-full">
+                <button type="button" id="tab-intake" onclick="switchTab('intake')" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-slate-900 shadow-sm shrink-0">
                     <i data-lucide="calculator" class="w-4 h-4 text-emerald-600"></i>
                     <span>Case Predictor &amp; Intake</span>
                 </button>
-                <button id="tab-summary" onclick="switchTab('summary')" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 shrink-0">
+                <button type="button" id="tab-summary" onclick="switchTab('summary')" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 shrink-0">
                     <i data-lucide="file-badge-2" class="w-4 h-4 text-emerald-600"></i>
                     <span>RDC Case Summary (EN / AR)</span>
                 </button>
-                <button id="tab-b2b" onclick="switchTab('b2b')" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 shrink-0">
+                <button type="button" id="tab-b2b" onclick="switchTab('b2b')" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 shrink-0">
                     <i data-lucide="building-2" class="w-4 h-4 text-slate-500"></i>
                     <span>PRO B2B Portal</span>
                     <span class="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-600 text-white">AED 999/mo</span>
@@ -121,9 +121,9 @@
             </nav>
 
             <!-- Active Account Status Pill -->
-            <div class="hidden lg:flex items-center gap-3">
+            <div class="hidden lg:flex items-center gap-3 shrink-0">
                 <div class="text-right">
-                    <div class="text-xs font-semibold text-slate-800">Al Barsha Typing & PRO LLC</div>
+                    <div class="text-xs font-semibold text-slate-800">Al Barsha Typing &amp; PRO LLC</div>
                     <div class="text-[11px] text-emerald-600 font-medium flex items-center justify-end gap-1">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                         <span id="header-credits-count">42</span> Credits Remaining
@@ -134,7 +134,7 @@
     </header>
 
     <!-- MAIN CONTENT CONTAINER -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
         <!-- ===================================================================== -->
         <!-- VIEW 1: DISPUTE PREDICTOR & CASE INTAKE                               -->
@@ -160,7 +160,7 @@
                     <div>
                         <div class="text-xs font-medium text-slate-500">Notice Compliance Rules</div>
                         <div class="text-sm font-bold text-slate-900">90-Day Rent / 12-Mo Eviction</div>
-                        <div class="text-[11px] text-slate-500">Art. 14 & Art. 25(2) Audit</div>
+                        <div class="text-[11px] text-slate-500">Art. 14 &amp; Art. 25(2) Audit</div>
                     </div>
                 </div>
                 <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm flex items-center gap-4">
@@ -452,19 +452,19 @@
                     <span class="text-sm font-semibold text-slate-800">Rental Dispute Center (RDC) Administrative Case Summary</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="copyCaseSummaryText()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+                    <button type="button" onclick="copyCaseSummaryText()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
                         <i data-lucide="copy" class="w-4 h-4"></i>
                         <span>Copy Summary</span>
                     </button>
-                    <button onclick="downloadSummaryTxt()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+                    <button type="button" onclick="downloadSummaryTxt()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
                         <i data-lucide="file-down" class="w-4 h-4"></i>
                         <span>Download .TXT</span>
                     </button>
-                    <button onclick="downloadPDF()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition shadow-sm">
+                    <button type="button" onclick="downloadPDF()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition shadow-sm">
                         <i data-lucide="download" class="w-4 h-4"></i>
                         <span>Download Bilingual PDF</span>
                     </button>
-                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                    <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
                         <i data-lucide="printer" class="w-4 h-4 text-emerald-400"></i>
                         <span>Print</span>
                     </button>
@@ -671,7 +671,7 @@
                         </span>
                         <span class="text-xs text-slate-300">TRN: 100492817400003</span>
                     </div>
-                    <h2 class="text-2xl font-bold">Al Barsha Typing & PRO Services LLC</h2>
+                    <h2 class="text-2xl font-bold">Al Barsha Typing &amp; PRO Services LLC</h2>
                     <p class="text-sm text-slate-300">
                         Active Commercial Subscription: <strong class="text-white">AED 999 / month</strong> (Includes 50 Bilingual RDC Dossier Credits + White-Label PDF Export)
                     </p>
@@ -690,7 +690,7 @@
                         <div class="text-sm font-semibold text-white">Dec 28, 2026</div>
                         <div class="text-[11px] text-emerald-300">AED 999.00 (5% VAT Incl.)</div>
                     </div>
-                    <button onclick="topUpCredits()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-sm">
+                    <button type="button" onclick="topUpCredits()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-sm">
                         + Top Up 25 Credits (AED 399)
                     </button>
                 </div>
@@ -734,7 +734,7 @@
                             <option value="violation">Flags / Violations</option>
                             <option value="compliant">Compliant / Fair</option>
                         </select>
-                        <button onclick="switchTab('intake')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">
+                        <button type="button" onclick="switchTab('intake')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">
                             <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                             <span>New Case</span>
                         </button>
@@ -747,7 +747,7 @@
                             <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                                 <th class="py-3 px-4">Ref ID</th>
                                 <th class="py-3 px-4">Client Name</th>
-                                <th class="py-3 px-4">Area & Unit</th>
+                                <th class="py-3 px-4">Area &amp; Unit</th>
                                 <th class="py-3 px-4">Current &rarr; Proposed</th>
                                 <th class="py-3 px-4">RERA Cap</th>
                                 <th class="py-3 px-4">Primary Flag</th>
@@ -755,8 +755,9 @@
                             </tr>
                         </thead>
                         <tbody id="b2b-ledger-body" class="divide-y divide-slate-100 text-xs">
-                        <!-- Populated dynamically -->
-                    </tbody>
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
                 </div>
             </div>
 
@@ -778,7 +779,7 @@
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
                     <div class="flex items-center justify-between">
                         <h4 class="font-bold text-slate-900 text-sm">Monthly Plan Billing (AED 999/mo)</h4>
-                        <button onclick="resetDemoCredits()" class="text-[11px] text-slate-500 hover:text-slate-800 underline">Reset Demo Quota (50)</button>
+                        <button type="button" onclick="resetDemoCredits()" class="text-[11px] text-slate-500 hover:text-slate-800 underline">Reset Demo Quota (50)</button>
                     </div>
                     <div class="text-xs text-slate-600 space-y-1.5">
                         <div class="flex justify-between"><span>Base PRO Subscription (50 Dossiers)</span><span class="font-semibold text-slate-900">AED 999.00 / mo</span></div>
@@ -806,9 +807,9 @@
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <h3 class="font-bold text-slate-900 flex items-center gap-2">
                     <i data-lucide="shield-alert" class="w-5 h-5 text-amber-500"></i>
-                    Regulatory & Administrative Notice
+                    Regulatory &amp; Administrative Notice
                 </h3>
-                <button onclick="closeDisclaimerModal()" class="text-slate-400 hover:text-slate-600">
+                <button type="button" onclick="closeDisclaimerModal()" class="text-slate-400 hover:text-slate-600">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -824,7 +825,7 @@
                 </p>
             </div>
             <div class="pt-2 flex justify-end">
-                <button onclick="closeDisclaimerModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
+                <button type="button" onclick="closeDisclaimerModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
                     Acknowledge &amp; Continue
                 </button>
             </div>
@@ -1403,7 +1404,7 @@
                     </td>
                     <td class="py-3 px-4 text-slate-600">${item.flag}</td>
                     <td class="py-3 px-4 text-right">
-                        <button onclick="reloadCaseIntoPredictor(${idx})" class="text-emerald-700 hover:text-emerald-900 font-semibold underline">
+                        <button type="button" onclick="reloadCaseIntoPredictor(${idx})" class="text-emerald-700 hover:text-emerald-900 font-semibold underline">
                             Reload
                         </button>
                     </td>
