@@ -1,0 +1,22 @@
+{
+  "name": "EjariClear RentCheck",
+  "short_name": "EjariClear",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "description": "Dubai PropTech administrative formatting and statistical modeling tool based on Decree No. 43 of 2013. Not a law firm.",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
