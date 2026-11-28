@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EjariClear RentCheck | Dubai RERA & Ejari Administrative Case Predictor</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cairo (for crisp Arabic typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- HTML2PDF for clean client-side PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .font-arabic {
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+        }
+        /* Print Styles for Official RDC Administrative Dossier */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-dossier, #printable-dossier * {
+                visibility: visible;
+            }
+            #printable-dossier {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+    <!-- Top Mandatory Regulatory & Administrative Disclaimer Banner -->
+    <div class="bg-slate-900 text-slate-200 text-xs py-2.5 px-4 border-b border-slate-800 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-start sm:items-center gap-2">
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 uppercase tracking-wider shrink-0">
+                    Administrative Tool Only
+                </span>
+                <p class="leading-relaxed">
+                    <strong>Disclaimer:</strong> EjariClear RentCheck is strictly an administrative document-formatting and statistical prediction tool. It is <strong>not a law firm</strong>, does not provide legal representation, and offers administrative typing assistance modeled on <strong>Dubai Decree No. 43 of 2013</strong> &amp; Law No. 26 of 2007.
+                </p>
+            </div>
+            <button onclick="openDisclaimerModal()" class="text-emerald-400 hover:text-emerald-300 underline font-medium shrink-0">
+                Full Compliance Notice
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-900 to-emerald-900 flex items-center justify-center text-white shadow-sm">
+                    <i data-lucide="shield-check" class="w-6 h-6 text-emerald-400"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-lg tracking-tight text-slate-900">EjariClear RentCheck</span>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">DUBAI PROPTECH</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 hidden sm:block">Decree 43/2013 Index Engine &amp; RDC Dossier Formatter</p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80 overflow-x-auto max-w-full">
+                <button id="tab-intake" onclick="switchTab('intake')" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-slate-900 shadow-sm shrink-0">
+                    <i data-lucide="calculator" class="w-4 h-4 text-emerald-600"></i>
+                    <span>Case Predictor &amp; Intake</span>
+                </button>
+                <button id="tab-summary" onclick="switchTab('summary')" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 shrink-0">
+                    <i data-lucide="file-badge-2" class="w-4 h-4 text-emerald-600"></i>
+                    <span>RDC Case Summary (EN / AR)</span>
+                </button>
+                <button id="tab-b2b" onclick="switchTab('b2b')" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 shrink-0">
+                    <i data-lucide="building-2" class="w-4 h-4 text-slate-500"></i>
+                    <span>PRO B2B Portal</span>
+                    <span class="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-600 text-white">AED 999/mo</span>
+                </button>
+            </nav>
+
+            <!-- Active Account Status Pill -->
+            <div class="hidden lg:flex items-center gap-3">
+                <div class="text-right">
+                    <div class="text-xs font-semibold text-slate-800">Al Barsha Typing & PRO LLC</div>
+                    <div class="text-[11px] text-emerald-600 font-medium flex items-center justify-end gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span id="header-credits-count">42</span> Credits Remaining
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ===================================================================== -->
+        <!-- VIEW 1: DISPUTE PREDICTOR & CASE INTAKE                               -->
+        <!-- ===================================================================== -->
+        <div id="view-intake" class="space-y-8">
+            
+            <!-- Top KPI / Quick Context Bar -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 no-print">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="scale" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs font-medium text-slate-500">Statutory Framework</div>
+                        <div class="text-sm font-bold text-slate-900">Dubai Decree No. 43 of 2013</div>
+                        <div class="text-[11px] text-slate-500">5-Slab RERA Rental Cap Engine</div>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="bell-ring" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs font-medium text-slate-500">Notice Compliance Rules</div>
+                        <div class="text-sm font-bold text-slate-900">90-Day Rent / 12-Mo Eviction</div>
+                        <div class="text-[11px] text-slate-500">Art. 14 & Art. 25(2) Audit</div>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="file-check-2" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs font-medium text-slate-500">Administrative Output</div>
+                        <div class="text-sm font-bold text-slate-900">Bilingual RDC Case Dossier</div>
+                        <div class="text-[11px] text-slate-500">English / العربية Print-Ready PDF</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two-Column Workspace: Left Form, Right Live Engine & Bilingual Dossier -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- LEFT COLUMN: INTAKE FORM (5 Cols) -->
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden no-print">
+                    <div class="p-5 bg-slate-900 text-white flex flex-col gap-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="font-semibold text-base flex items-center gap-2">
+                                    <i data-lucide="file-text" class="w-4 h-4 text-emerald-400"></i>
+                                    Case &amp; Ejari Intake Form
+                                </h2>
+                                <p class="text-xs text-slate-400 mt-0.5">Upload Ejari PDF/Image or choose a preset scenario</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <button type="button" onclick="applyPreset('overpriced_jvc')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 px-2.5 py-1 rounded-lg transition font-medium">
+                                Overpriced JVC Renewal
+                            </button>
+                            <button type="button" onclick="applyPreset('whatsapp_eviction')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 px-2.5 py-1 rounded-lg transition font-medium">
+                                WhatsApp Eviction Audit
+                            </button>
+                            <button type="button" onclick="applyPreset('marina_fair')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 px-2.5 py-1 rounded-lg transition font-medium">
+                                Marina Fair Slab
+                            </button>
+                        </div>
+                    </div>
+
+                    <form id="ejari-form" class="p-5 space-y-5" onsubmit="handleCalculate(event)">
+                        
+                        <!-- 1. Ejari PDF / Image Upload & AI OCR Extraction -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
+                                1. Ejari Certificate / Contract Scan (PDF, JPG, PNG)
+                            </label>
+                            <div id="drop-zone" class="border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-xl p-4 text-center transition cursor-pointer bg-slate-50/70 relative" onclick="document.getElementById('ejari-file').click()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+                                <input type="file" id="ejari-file" accept=".pdf,image/*" class="hidden" onchange="handleFileUpload(event)">
+                                <div id="upload-prompt" class="space-y-1.5">
+                                    <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center">
+                                        <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+                                    </div>
+                                    <p class="text-xs font-medium text-slate-700">Drag &amp; drop or click to upload Ejari PDF/Photo</p>
+                                    <p class="text-[11px] text-slate-400">Simulated OCR extracts Ejari No., Area, Rent &amp; Expiry</p>
+                                </div>
+                                <div id="upload-status" class="hidden flex items-center justify-between text-left bg-white p-2.5 rounded-lg border border-emerald-200">
+                                    <div class="flex items-center gap-2.5 overflow-hidden">
+                                        <i data-lucide="file-check" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+                                        <div class="truncate">
+                                            <p id="file-name" class="text-xs font-semibold text-slate-800 truncate">ejari_contract.pdf</p>
+                                            <p id="ocr-badge" class="text-[10px] text-emerald-600 font-medium">✓ AI OCR Verified &amp; Pre-filled</p>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="clearFile(event)" class="text-slate-400 hover:text-rose-500 p-1">
+                                        <i data-lucide="x" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Client & Contract Reference -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-700 mb-1">Tenant / Applicant Name</label>
+                                <input type="text" id="tenant-name" required placeholder="e.g., Tariq Al Mansoori" value="Tariq Al Mansoori" oninput="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-700 mb-1">Ejari Contract Number</label>
+                                <input type="text" id="ejari-number" required placeholder="e.g., 0120250914004812" value="0120250914004812" oninput="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- 3. Property Specifications -->
+                        <div class="pt-2 border-t border-slate-100">
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2.5">
+                                2. Property &amp; RERA Index Parameters
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div class="sm:col-span-3">
+                                    <label class="block text-xs font-medium text-slate-700 mb-1">Dubai Community / Area</label>
+                                    <select id="property-area" onchange="updateBenchmarkPreview()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                                        <option value="Dubai Marina">Dubai Marina</option>
+                                        <option value="Downtown Dubai">Downtown Dubai</option>
+                                        <option value="Jumeirah Village Circle (JVC)" selected>Jumeirah Village Circle (JVC)</option>
+                                        <option value="Business Bay">Business Bay</option>
+                                        <option value="Palm Jumeirah">Palm Jumeirah</option>
+                                        <option value="Dubai Hills Estate">Dubai Hills Estate</option>
+                                        <option value="Deira / Bur Dubai">Deira / Bur Dubai</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-700 mb-1">Property Type</label>
+                                    <select id="property-type" onchange="updateBenchmarkPreview()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                                        <option value="Apartment" selected>Apartment</option>
+                                        <option value="Villa">Villa / Townhouse</option>
+                                    </select>
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-medium text-slate-700 mb-1">Bedrooms / Configuration</label>
+                                    <select id="bedrooms" onchange="updateBenchmarkPreview()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                                        <option value="Studio">Studio</option>
+                                        <option value="1 BR" selected>1 BR</option>
+                                        <option value="2 BR">2 BR</option>
+                                        <option value="3 BR">3 BR</option>
+                                        <option value="4+ BR / Villa">4+ BR / Villa</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <!-- Live Editable RERA Benchmark Box -->
+                            <div class="mt-2.5 bg-slate-50 rounded-xl p-3 border border-slate-200/90 space-y-2">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-slate-600 flex items-center gap-1.5 font-medium">
+                                        <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                        Est. RERA Market Avg (AED/yr):
+                                    </span>
+                                    <button type="button" onclick="resetCurrentBenchmark()" class="text-[11px] text-emerald-700 hover:underline font-semibold">
+                                        Reset Preset
+                                    </button>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold text-slate-500">AED</span>
+                                    <input type="number" id="market-avg-input" min="10000" step="1000" value="78000" oninput="livePreviewSync()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    <span class="text-[11px] text-slate-400 shrink-0">/ yr</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Financial & Notice Timeline -->
+                        <div class="pt-2 border-t border-slate-100">
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2.5">
+                                3. Rent Figures &amp; Notice Timing
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-700 mb-1">Current Annual Rent (AED)</label>
+                                    <input type="number" id="current-rent" required min="5000" step="500" value="65000" oninput="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-700 mb-1">Proposed Renewal Rent (AED)</label>
+                                    <input type="number" id="proposed-rent" required min="5000" step="500" value="80000" oninput="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-medium text-slate-700 mb-1">Rent Revision Notice Lead Time (Days Before Expiry)</label>
+                                    <div class="flex items-center gap-3">
+                                        <input type="number" id="rent-notice-days" required min="0" max="365" value="62" oninput="livePreviewSync()" class="w-28 rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
+                                        <span class="text-xs text-slate-500">days prior to expiry (Flagged if <strong>&lt; 90 days</strong>)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5. 12-Month Eviction Notice Audit -->
+                        <div class="pt-2 border-t border-slate-100">
+                            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2.5">
+                                4. Eviction Notice Audit (Article 25(2))
+                            </label>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-700 mb-1">Eviction Notice Served?</label>
+                                    <select id="eviction-served" onchange="toggleEvictionDetails(); livePreviewSync();" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                                        <option value="no">No Eviction Notice Served</option>
+                                        <option value="yes" selected>Yes — Landlord Served Eviction Notice</option>
+                                    </select>
+                                </div>
+
+                                <div id="eviction-details-box" class="bg-amber-50/60 border border-amber-200/80 rounded-xl p-3.5 space-y-3">
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-700 mb-1">Delivery Channel</label>
+                                        <select id="eviction-channel" onchange="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                                            <option value="Notary Public">Notary Public (Valid Formal Channel)</option>
+                                            <option value="Registered Mail">Registered Mail (Valid Formal Channel)</option>
+                                            <option value="WhatsApp / Email / SMS" selected>WhatsApp / Email / SMS (Flagged Informal Channel)</option>
+                                            <option value="None / Verbal">None / Verbal (Flagged Unverified Channel)</option>
+                                        </select>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-medium text-slate-700 mb-1">Notice Duration (Months)</label>
+                                            <input type="number" id="eviction-months" min="0" max="24" value="12" oninput="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-medium text-slate-700 mb-1">Stated Ground / Reason</label>
+                                            <select id="eviction-reason" onchange="livePreviewSync()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                                                <option value="Owner / First-Degree Relative Personal Use">Owner / First-Degree Relative Personal Use</option>
+                                                <option value="Sale of Property">Sale of Property</option>
+                                                <option value="Major Renovation / Demolition">Major Renovation / Demolition</option>
+                                                <option value="Other / Unspecified" selected>Other / Unspecified (Non-Statutory Ground)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit CTA -->
+                        <button type="submit" class="w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Generate &amp; Save RDC Summary (-1 PRO Credit)</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- RIGHT COLUMN: LIVE PREDICTION & VISUAL SLAB ANALYTICS (7 Cols) -->
+                <div class="lg:col-span-7 space-y-6">
+                    
+                    <!-- Live Calculation Snapshot Card -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Live Decree No. 43 of 2013 Engine</span>
+                                <h3 class="text-lg font-bold text-slate-900 mt-0.5">Statistical Cap &amp; Overcharge Exposure</h3>
+                            </div>
+                            <button type="button" onclick="switchTab('summary')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition self-start sm:self-auto">
+                                <i data-lucide="file-text" class="w-4 h-4 text-emerald-400"></i>
+                                <span>Open Full EN/AR Summary</span>
+                            </button>
+                        </div>
+
+                        <!-- Key Metrics Grid -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                                <div class="text-[11px] font-medium text-slate-500">Below Market Avg</div>
+                                <div id="live-pct-below" class="text-lg font-extrabold text-slate-900 mt-0.5">16.67%</div>
+                                <div id="live-slab-label" class="text-[11px] font-semibold text-emerald-700 mt-0.5">5% Max Slab</div>
+                            </div>
+                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                                <div class="text-[11px] font-medium text-slate-500">Max Legal Renewal</div>
+                                <div id="live-max-rent" class="text-lg font-extrabold text-emerald-700 mt-0.5">AED 68,250</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">Permitted cap/yr</div>
+                            </div>
+                            <div class="bg-rose-50/70 p-3.5 rounded-xl border border-rose-200/80">
+                                <div class="text-[11px] font-medium text-rose-700">Overcharge Exposure</div>
+                                <div id="live-overcharge" class="text-lg font-extrabold text-rose-700 mt-0.5">AED 11,750</div>
+                                <div class="text-[11px] text-rose-600 mt-0.5">Above legal ceiling</div>
+                            </div>
+                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                                <div class="text-[11px] font-medium text-slate-500">Dispute Likelihood</div>
+                                <div id="live-dispute-score" class="text-lg font-extrabold text-slate-900 mt-0.5">88% High</div>
+                                <div id="live-risk-tier" class="text-[11px] font-medium text-slate-500 mt-0.5">Tenant-favorable</div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Visual Slab Bar Chart -->
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between text-xs font-bold text-slate-800">
+                                <span>Decree No. 43 of 2013 Slab Bar Chart (% Below RERA Average &rarr; Max Cap)</span>
+                                <span class="text-[11px] font-normal text-slate-500">Active slab highlighted</span>
+                            </div>
+                            <div id="live-slab-chart" class="space-y-2">
+                                <!-- Rendered dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Live Notice & Eviction Audit Summary -->
+                        <div class="pt-3 border-t border-slate-100 space-y-2">
+                            <div class="text-xs font-bold text-slate-800">Notice &amp; Eviction Rule Audit</div>
+                            <div id="live-audit-list" class="space-y-2">
+                                <!-- Rendered dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- VIEW 2: RDC CASE SUMMARY (BILINGUAL EN / AR PRINTABLE DOSSIER)        -->
+        <!-- ===================================================================== -->
+        <div id="view-summary" class="hidden space-y-6">
+            
+            <!-- Action Toolbar -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span class="text-sm font-semibold text-slate-800">Rental Dispute Center (RDC) Administrative Case Summary</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="copyCaseSummaryText()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Copy Summary</span>
+                    </button>
+                    <button onclick="downloadSummaryTxt()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+                        <i data-lucide="file-down" class="w-4 h-4"></i>
+                        <span>Download .TXT</span>
+                    </button>
+                    <button onclick="downloadPDF()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition shadow-sm">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Download Bilingual PDF</span>
+                    </button>
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                        <i data-lucide="printer" class="w-4 h-4 text-emerald-400"></i>
+                        <span>Print</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- PRINTABLE BILINGUAL RDC ADMINISTRATIVE CASE SUMMARY               -->
+            <!-- ================================================================= -->
+            <div id="printable-dossier" class="bg-white rounded-2xl border border-slate-200 shadow-md p-6 sm:p-8 space-y-6">
+                
+                <!-- Dossier Header (Bilingual) -->
+                <div class="border-b-2 border-slate-900 pb-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 bg-slate-900 text-white text-[10px] font-bold tracking-widest uppercase rounded">EjariClear RentCheck PRO</span>
+                            <span class="text-xs text-slate-500 font-mono" id="dossier-ref">REF: RDC-2026-8841</span>
+                        </div>
+                        <h1 class="text-lg sm:text-xl font-bold text-slate-900 mt-1.5">
+                            Rental Dispute Center (RDC) Administrative Case Summary
+                        </h1>
+                        <p class="text-xs text-slate-500">Statistical Assessment &amp; Decree No. 43 of 2013 Compliance Audit</p>
+                    </div>
+                    <div class="text-right font-arabic sm:border-r-2 sm:border-emerald-600 sm:pr-4">
+                        <div class="text-base sm:text-lg font-bold text-slate-900">ملخص إداري لملف منازعة إيجارية</div>
+                        <div class="text-xs text-slate-600">تقييم إحصائي وفقاً للمرسوم رقم (43) لسنة 2013</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5" id="dossier-date">التاريخ: 28 نوفمبر 2026</div>
+                    </div>
+                </div>
+
+                <!-- Outcome Summary Banner -->
+                <div id="outcome-banner" class="rounded-xl p-4 bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span id="outcome-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-700 text-white">
+                                STRONG TENANT POSITION (88% STATISTICAL ALIGNMENT)
+                            </span>
+                        </div>
+                        <h3 id="outcome-headline" class="font-bold text-slate-900 text-base">
+                            Proposed Rent Increase &amp; Eviction Notice Contain Statutory Deficiencies
+                        </h3>
+                        <p id="outcome-subtext" class="text-xs text-slate-600">
+                            Landlord demanded +23.1% (AED 80,000) vs. Maximum Legal Cap of +5.0% (AED 68,250).
+                        </p>
+                    </div>
+                    <div class="bg-white px-4 py-2.5 rounded-xl border border-emerald-200 text-center shrink-0">
+                        <div class="text-[10px] uppercase font-bold text-slate-400">Annual Overcharge Exposure</div>
+                        <div id="potential-savings" class="text-lg font-extrabold text-emerald-700">AED 11,750</div>
+                    </div>
+                </div>
+
+                <!-- Bilingual Case Metadata Table -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 space-y-2">
+                        <div class="font-bold text-slate-800 border-b border-slate-200 pb-1 flex justify-between">
+                            <span>1. Contract &amp; Property Details</span>
+                            <span class="font-arabic">بيانات العقد والعقار</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Applicant / المستأجر:</span>
+                            <span id="out-tenant" class="font-semibold text-slate-900">Tariq Al Mansoori</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Ejari No. / رقم إيجاري:</span>
+                            <span id="out-ejari" class="font-mono font-semibold text-slate-900">0120250914004812</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Location / المنطقة:</span>
+                            <span id="out-location" class="font-semibold text-slate-900">Jumeirah Village Circle (JVC)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Unit Type / نوع الوحدة:</span>
+                            <span id="out-unit" class="font-semibold text-slate-900">Apartment • 1 BR</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 space-y-2">
+                        <div class="font-bold text-slate-800 border-b border-slate-200 pb-1 flex justify-between">
+                            <span>2. Decree 43/2013 Slab Calculation</span>
+                            <span class="font-arabic">حساب مؤشر الإيجارات</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Current Rent / الإيجار الحالي:</span>
+                            <span id="out-current-rent" class="font-semibold text-slate-900">AED 65,000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">RERA Market Avg / متوسط السوق:</span>
+                            <span id="out-market-avg" class="font-semibold text-slate-900">AED 78,000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Variance Below Avg / نسبة النقص:</span>
+                            <span id="out-variance" class="font-bold text-blue-700">16.67% Below Market</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Permitted Slab / الزيادة المسموحة:</span>
+                            <span id="out-allowed-slab" class="font-bold text-emerald-700">5% (Max AED 68,250)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Decree No. 43 of 2013 Visual Slab Reference -->
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center text-xs font-bold text-slate-800">
+                        <span>3. Statutory Slab Matrix (Dubai Decree No. 43 of 2013, Article 1)</span>
+                        <span class="font-arabic">جدول نسب الزيادة القانونية</span>
+                    </div>
+                    <div class="grid grid-cols-5 gap-1.5 text-center text-[11px]" id="slab-visualizer">
+                        <div data-slab="0" class="p-2 rounded-lg border border-slate-200 bg-slate-50">
+                            <div class="font-bold text-slate-700">0% Cap</div>
+                            <div class="text-[10px] text-slate-500">&le; 10% below</div>
+                        </div>
+                        <div data-slab="5" class="p-2 rounded-lg border-2 border-emerald-600 bg-emerald-50 ring-2 ring-emerald-500/20">
+                            <div class="font-bold text-emerald-800">5% Cap</div>
+                            <div class="text-[10px] text-emerald-700">11%–20% below</div>
+                        </div>
+                        <div data-slab="10" class="p-2 rounded-lg border border-slate-200 bg-slate-50">
+                            <div class="font-bold text-slate-700">10% Cap</div>
+                            <div class="text-[10px] text-slate-500">21%–30% below</div>
+                        </div>
+                        <div data-slab="15" class="p-2 rounded-lg border border-slate-200 bg-slate-50">
+                            <div class="font-bold text-slate-700">15% Cap</div>
+                            <div class="text-[10px] text-slate-500">31%–40% below</div>
+                        </div>
+                        <div data-slab="20" class="p-2 rounded-lg border border-slate-200 bg-slate-50">
+                            <div class="font-bold text-slate-700">20% Cap</div>
+                            <div class="text-[10px] text-slate-500">&gt; 40% below</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statutory Compliance Flags (Bilingual) -->
+                <div class="space-y-2.5">
+                    <div class="flex justify-between items-center text-xs font-bold text-slate-800">
+                        <span>4. Automated Compliance &amp; Procedural Flags</span>
+                        <span class="font-arabic">ملاحظات الامتثال الإجرائي</span>
+                    </div>
+                    <div id="flags-container" class="space-y-2.5">
+                        <!-- Populated dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Bilingual RDC Administrative Statement (English & Arabic) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
+                    <div class="bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/80">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                            English Administrative Filing Summary
+                        </div>
+                        <p id="english-narrative" class="text-xs text-slate-700 leading-relaxed"></p>
+                    </div>
+                    <div class="bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/80 font-arabic">
+                        <div class="text-[11px] font-bold text-slate-500 mb-1.5">
+                            ملخص المطالبة الإدارية المقدم لمركز فض المنازعات الإيجارية
+                        </div>
+                        <p id="arabic-narrative" class="text-xs text-slate-800 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Administrative Filing Checklist (EN / AR) -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/90 space-y-2.5">
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-800">
+                        <span>5. Typing Center Administrative Filing Checklist</span>
+                        <span class="font-arabic">قائمة التحقق الإدارية لتجهيز الملف</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                        <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200/70">
+                            <input type="checkbox" checked class="rounded text-emerald-600">
+                            <span>Ejari Certificate &amp; Tenancy Contract Copy</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200/70">
+                            <input type="checkbox" checked class="rounded text-emerald-600">
+                            <span>Emirates ID / Passport &amp; Trade License (if corporate)</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200/70">
+                            <input type="checkbox" checked class="rounded text-emerald-600">
+                            <span>DEWA Bill / Title Deed / Notice Proof Screenshots</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200/70">
+                            <input type="checkbox" checked class="rounded text-emerald-600">
+                            <span>RERA Rental Index Valuation Reference</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Printable Footer Disclaimer -->
+                <div class="pt-4 border-t border-slate-200 text-[10px] text-slate-400 flex flex-col sm:flex-row justify-between gap-2">
+                    <span>Generated via EjariClear RentCheck Administrative Typing System • Not Legal Representation (Modeled on Dubai Decree No. 43 of 2013 &amp; Law No. 26 of 2007)</span>
+                    <span class="font-arabic">تم إعداد هذا المستند عبر EjariClear RentCheck كخدمة طباعة وتنسيق إداري ولا يُعد استشارة قانونية</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- VIEW 3: B2B PRO TYPING CENTER PORTAL (AED 999 / MONTH)                -->
+        <!-- ===================================================================== -->
+        <!-- VIEW 2: B2B PRO TYPING CENTER PORTAL (AED 999 / MONTH)                -->
+        <!-- ===================================================================== -->
+        <div id="view-b2b" class="hidden space-y-6">
+            
+            <!-- Subscription & Credit Management Header -->
+            <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 rounded-2xl p-6 text-white shadow-md flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                            PRO TYPING CENTER B2B PLAN
+                        </span>
+                        <span class="text-xs text-slate-300">TRN: 100492817400003</span>
+                    </div>
+                    <h2 class="text-2xl font-bold">Al Barsha Typing & PRO Services LLC</h2>
+                    <p class="text-sm text-slate-300">
+                        Active Commercial Subscription: <strong class="text-white">AED 999 / month</strong> (Includes 50 Bilingual RDC Dossier Credits + White-Label PDF Export)
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4 bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/15 w-full lg:w-auto justify-between">
+                    <div>
+                        <div class="text-xs text-slate-300">Available Monthly Credits</div>
+                        <div class="text-2xl font-extrabold text-emerald-400">
+                            <span id="b2b-credits-display">42</span> <span class="text-sm font-normal text-slate-300">/ 50</span>
+                        </div>
+                    </div>
+                    <div class="h-10 w-px bg-white/15"></div>
+                    <div>
+                        <div class="text-xs text-slate-300">Next Auto-Renewal</div>
+                        <div class="text-sm font-semibold text-white">Dec 28, 2026</div>
+                        <div class="text-[11px] text-emerald-300">AED 999.00 (5% VAT Incl.)</div>
+                    </div>
+                    <button onclick="topUpCredits()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-sm">
+                        + Top Up 25 Credits (AED 399)
+                    </button>
+                </div>
+            </div>
+
+            <!-- B2B Analytics Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="text-xs font-medium text-slate-500">Dossiers Generated (Nov)</div>
+                    <div class="text-2xl font-bold text-slate-900 mt-1" id="b2b-total-cases">8</div>
+                    <div class="text-xs text-emerald-600 font-medium mt-1">+3 vs. last week</div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="text-xs font-medium text-slate-500">Avg. Typing Center Fee Charged</div>
+                    <div class="text-2xl font-bold text-slate-900 mt-1">AED 250</div>
+                    <div class="text-xs text-slate-500 mt-1">Per bilingual RDC preparation</div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="text-xs font-medium text-slate-500">Est. Center Revenue (Nov)</div>
+                    <div class="text-2xl font-bold text-emerald-700 mt-1" id="b2b-revenue">AED 2,000</div>
+                    <div class="text-xs text-emerald-600 font-medium mt-1">2.0x ROI on AED 999 plan</div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="text-xs font-medium text-slate-500">Invalid Evictions Flagged</div>
+                    <div class="text-2xl font-bold text-amber-600 mt-1">62.5%</div>
+                    <div class="text-xs text-slate-500 mt-1">WhatsApp / Non-Notarized notices</div>
+                </div>
+            </div>
+
+            <!-- Client Case Ledger Table -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-5 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-base">PRO Client Case Register</h3>
+                        <p class="text-xs text-slate-500">Search, filter, or reload any saved dossier back into the Case Predictor</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="text" id="b2b-search" oninput="renderB2BLedger()" placeholder="Search client, Ejari, or area..." class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
+                        <select id="b2b-filter" onchange="renderB2BLedger()" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                            <option value="all">All Cases</option>
+                            <option value="violation">Flags / Violations</option>
+                            <option value="compliant">Compliant / Fair</option>
+                        </select>
+                        <button onclick="switchTab('intake')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span>New Case</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                                <th class="py-3 px-4">Ref ID</th>
+                                <th class="py-3 px-4">Client Name</th>
+                                <th class="py-3 px-4">Area & Unit</th>
+                                <th class="py-3 px-4">Current &rarr; Proposed</th>
+                                <th class="py-3 px-4">RERA Cap</th>
+                                <th class="py-3 px-4">Primary Flag</th>
+                                <th class="py-3 px-4 text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="b2b-ledger-body" class="divide-y divide-slate-100 text-xs">
+                        <!-- Populated dynamically -->
+                    </tbody>
+                </div>
+            </div>
+
+            <!-- Team & Subscription Invoice Overview -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <h4 class="font-bold text-slate-900 text-sm">Authorized Typing Center PROs</h4>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
+                            <span class="font-semibold text-slate-800">Rashid Al Suwaidi (Lead PRO)</span>
+                            <span class="text-emerald-700 font-medium">Active • 5 Cases Today</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
+                            <span class="font-semibold text-slate-800">Nadia Al Marzooqi (Case Typist)</span>
+                            <span class="text-emerald-700 font-medium">Active • 3 Cases Today</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-slate-900 text-sm">Monthly Plan Billing (AED 999/mo)</h4>
+                        <button onclick="resetDemoCredits()" class="text-[11px] text-slate-500 hover:text-slate-800 underline">Reset Demo Quota (50)</button>
+                    </div>
+                    <div class="text-xs text-slate-600 space-y-1.5">
+                        <div class="flex justify-between"><span>Base PRO Subscription (50 Dossiers)</span><span class="font-semibold text-slate-900">AED 999.00 / mo</span></div>
+                        <div class="flex justify-between"><span>Bilingual EN/AR Formatting &amp; PDF Export</span><span class="font-semibold text-emerald-700">Included</span></div>
+                        <div class="flex justify-between"><span>Latest Tax Invoice (#INV-2026-1101)</span><span class="font-mono text-slate-700">Paid • Nov 01, 2026</span></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 no-print">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-3 text-xs font-medium">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span id="toast-message">Action completed</span>
+        </div>
+    </div>
+
+    <!-- Full Compliance Disclaimer Modal -->
+    <div id="disclaimer-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                    <i data-lucide="shield-alert" class="w-5 h-5 text-amber-500"></i>
+                    Regulatory & Administrative Notice
+                </h3>
+                <button onclick="closeDisclaimerModal()" class="text-slate-400 hover:text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="text-xs text-slate-600 space-y-2.5 leading-relaxed">
+                <p>
+                    <strong>1. Non-Legal Entity Status:</strong> EjariClear RentCheck is an administrative document-formatting, bilingual translation-aid, and statistical modeling software built for licensed Dubai typing centers, PROs, and individual tenants/landlords. EjariClear RentCheck is <strong>not a licensed law firm or legal consultancy</strong> in the Emirate of Dubai or the UAE.
+                </p>
+                <p>
+                    <strong>2. Statutory Reference Basis:</strong> Calculations are modeled strictly on the five rental increase brackets defined in <strong>Dubai Decree No. 43 of 2013</strong> (Determining Rent Increases for Real Property in the Emirate of Dubai) alongside notice timelines in <strong>Law No. 26 of 2007</strong> (as amended by Law No. 33 of 2008).
+                </p>
+                <p>
+                    <strong>3. Official Verification:</strong> Final binding rental valuations are determined exclusively by the Dubai Land Department (DLD) RERA Rental Index and adjudicated by the Rental Dispute Settlement Center (RDC).
+                </p>
+            </div>
+            <div class="pt-2 flex justify-end">
+                <button onclick="closeDisclaimerModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
+                    Acknowledge &amp; Continue
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // ---------------------------------------------------------------------
+        // 1. SIMULATED DUBAI RERA BENCHMARK DATABASE (AED / YEAR)
+        // ---------------------------------------------------------------------
+        const reraBenchmarks = {
+            "Dubai Marina": {
+                "Apartment": { "Studio": 68000, "1 BR": 105000, "2 BR": 155000, "3 BR": 225000, "4+ BR / Villa": 320000 },
+                "Villa": { "Studio": 120000, "1 BR": 160000, "2 BR": 240000, "3 BR": 340000, "4+ BR / Villa": 480000 }
+            },
+            "Downtown Dubai": {
+                "Apartment": { "Studio": 82000, "1 BR": 130000, "2 BR": 210000, "3 BR": 310000, "4+ BR / Villa": 460000 },
+                "Villa": { "Studio": 150000, "1 BR": 200000, "2 BR": 290000, "3 BR": 410000, "4+ BR / Villa": 580000 }
+            },
+            "Jumeirah Village Circle (JVC)": {
+                "Apartment": { "Studio": 52000, "1 BR": 78000, "2 BR": 112000, "3 BR": 150000, "4+ BR / Villa": 195000 },
+                "Villa": { "Studio": 95000, "1 BR": 125000, "2 BR": 165000, "3 BR": 210000, "4+ BR / Villa": 270000 }
+            },
+            "Business Bay": {
+                "Apartment": { "Studio": 70000, "1 BR": 102000, "2 BR": 150000, "3 BR": 220000, "4+ BR / Villa": 310000 },
+                "Villa": { "Studio": 130000, "1 BR": 170000, "2 BR": 230000, "3 BR": 320000, "4+ BR / Villa": 440000 }
+            },
+            "Palm Jumeirah": {
+                "Apartment": { "Studio": 110000, "1 BR": 175000, "2 BR": 265000, "3 BR": 380000, "4+ BR / Villa": 550000 },
+                "Villa": { "Studio": 250000, "1 BR": 350000, "2 BR": 520000, "3 BR": 750000, "4+ BR / Villa": 1150000 }
+            },
+            "Dubai Hills Estate": {
+                "Apartment": { "Studio": 68000, "1 BR": 100000, "2 BR": 152000, "3 BR": 225000, "4+ BR / Villa": 300000 },
+                "Villa": { "Studio": 160000, "1 BR": 210000, "2 BR": 280000, "3 BR": 360000, "4+ BR / Villa": 490000 }
+            },
+            "Deira / Bur Dubai": {
+                "Apartment": { "Studio": 34000, "1 BR": 52000, "2 BR": 76000, "3 BR": 105000, "4+ BR / Villa": 140000 },
+                "Villa": { "Studio": 80000, "1 BR": 105000, "2 BR": 140000, "3 BR": 180000, "4+ BR / Villa": 240000 }
+            }
+        };
+
+        // Application State
+        let creditsRemaining = 42;
+        let b2bCases = [
+            { ref: "RDC-2026-8841", client: "Tariq Al Mansoori", ejari: "0120250914004812", area: "Jumeirah Village Circle (JVC)", propType: "Apartment", bedrooms: "1 BR", marketAvg: 78000, current: 65000, proposed: 80000, rentNoticeDays: 62, evictionServed: true, evictionChannel: "WhatsApp / Email / SMS", evictionMonths: 12, evictionReason: "Other / Unspecified", cap: "5% (AED 68,250)", flag: "WhatsApp Eviction + <90d Rent Notice", hasViolation: true },
+            { ref: "RDC-2026-8839", client: "Sarah Jenkins", ejari: "0120250819003110", area: "Dubai Marina", propType: "Apartment", bedrooms: "2 BR", marketAvg: 155000, current: 145000, proposed: 152000, rentNoticeDays: 105, evictionServed: false, evictionChannel: "Notary Public", evictionMonths: 12, evictionReason: "Owner / First-Degree Relative Personal Use", cap: "0% (AED 145,000)", flag: "Compliant Within 0% Slab", hasViolation: false },
+            { ref: "RDC-2026-8834", client: "Mohammed Farooq", ejari: "0120250711002904", area: "Business Bay", propType: "Apartment", bedrooms: "Studio", marketAvg: 70000, current: 50000, proposed: 68000, rentNoticeDays: 95, evictionServed: false, evictionChannel: "Notary Public", evictionMonths: 12, evictionReason: "Sale of Property", cap: "10% (AED 55,000)", flag: "Excessive Rent Increase (+36% vs 10% Cap)", hasViolation: true },
+            { ref: "RDC-2026-8828", client: "Elena Rostova", ejari: "0120250602001875", area: "Dubai Hills Estate", propType: "Villa", bedrooms: "4+ BR / Villa", marketAvg: 490000, current: 320000, proposed: 380000, rentNoticeDays: 120, evictionServed: true, evictionChannel: "WhatsApp / Email / SMS", evictionMonths: 6, evictionReason: "Sale of Property", cap: "15% (AED 368,000)", flag: "WhatsApp + <12m Eviction Notice", hasViolation: true }
+        ];
+
+        // Format currency helper
+        function formatAED(num) {
+            return "AED " + Math.round(num).toLocaleString("en-US");
+        }
+
+        function getPresetMarketAvg() {
+            const area = document.getElementById("property-area").value;
+            const type = document.getElementById("property-type").value;
+            const br = document.getElementById("bedrooms").value;
+            return reraBenchmarks[area]?.[type]?.[br] || 80000;
+        }
+
+        // Update benchmark input when area/type/bedrooms change
+        function updateBenchmarkPreview() {
+            const avg = getPresetMarketAvg();
+            document.getElementById("market-avg-input").value = avg;
+            livePreviewSync();
+            return avg;
+        }
+
+        function resetCurrentBenchmark() {
+            updateBenchmarkPreview();
+            showToast("Reset RERA benchmark to community preset.");
+        }
+
+        // Toggle Eviction Notice fields
+        function toggleEvictionDetails() {
+            const served = document.getElementById("eviction-served").value;
+            const box = document.getElementById("eviction-details-box");
+            if (served === "yes") {
+                box.classList.remove("hidden");
+            } else {
+                box.classList.add("hidden");
+            }
+        }
+
+        // Drag and drop handlers for Ejari upload
+        function handleDragOver(e) {
+            e.preventDefault();
+            document.getElementById("drop-zone").classList.add("border-emerald-500", "bg-emerald-50/40");
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            document.getElementById("drop-zone").classList.remove("border-emerald-500", "bg-emerald-50/40");
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            handleDragLeave(e);
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                document.getElementById("ejari-file").files = e.dataTransfer.files;
+                handleFileUpload({ target: { files: e.dataTransfer.files } });
+            }
+        }
+
+        // Handle simulated Ejari PDF/Image OCR Extraction
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            document.getElementById("upload-prompt").classList.add("hidden");
+            document.getElementById("upload-status").classList.remove("hidden");
+            document.getElementById("file-name").textContent = file.name;
+            document.getElementById("ocr-badge").textContent = "⏳ Extracting Ejari metadata...";
+
+            setTimeout(() => {
+                document.getElementById("ocr-badge").textContent = "✓ AI OCR Extracted Ejari Fields";
+                const randomEjari = "012026" + Math.floor(1000000000 + Math.random() * 9000000000);
+                document.getElementById("ejari-number").value = randomEjari;
+                livePreviewSync();
+                showToast("Ejari document scanned & contract ID extracted.");
+            }, 500);
+        }
+
+        function clearFile(event) {
+            event.stopPropagation();
+            document.getElementById("ejari-file").value = "";
+            document.getElementById("upload-prompt").classList.remove("hidden");
+            document.getElementById("upload-status").classList.add("hidden");
+        }
+
+        // Sample Case Presets
+        function applyPreset(presetKey) {
+            if (presetKey === "overpriced_jvc") {
+                document.getElementById("tenant-name").value = "Tariq Al Mansoori";
+                document.getElementById("ejari-number").value = "0120250914004812";
+                document.getElementById("property-area").value = "Jumeirah Village Circle (JVC)";
+                document.getElementById("property-type").value = "Apartment";
+                document.getElementById("bedrooms").value = "1 BR";
+                updateBenchmarkPreview();
+                document.getElementById("current-rent").value = 65000;
+                document.getElementById("proposed-rent").value = 80000;
+                document.getElementById("rent-notice-days").value = 62;
+                document.getElementById("eviction-served").value = "no";
+                toggleEvictionDetails();
+                showToast("Preset loaded: Overpriced JVC Renewal.");
+            } else if (presetKey === "whatsapp_eviction") {
+                document.getElementById("tenant-name").value = "Fatima Al Hashimi";
+                document.getElementById("ejari-number").value = "0120251104009231";
+                document.getElementById("property-area").value = "Business Bay";
+                document.getElementById("property-type").value = "Apartment";
+                document.getElementById("bedrooms").value = "2 BR";
+                updateBenchmarkPreview();
+                document.getElementById("current-rent").value = 115000;
+                document.getElementById("proposed-rent").value = 140000;
+                document.getElementById("rent-notice-days").value = 45;
+                document.getElementById("eviction-served").value = "yes";
+                toggleEvictionDetails();
+                document.getElementById("eviction-channel").value = "WhatsApp / Email / SMS";
+                document.getElementById("eviction-months").value = 6;
+                document.getElementById("eviction-reason").value = "Other / Unspecified";
+                showToast("Preset loaded: WhatsApp Eviction & Notice Audit.");
+            } else if (presetKey === "marina_fair") {
+                document.getElementById("tenant-name").value = "David Clarke";
+                document.getElementById("ejari-number").value = "0120250418007742";
+                document.getElementById("property-area").value = "Dubai Marina";
+                document.getElementById("property-type").value = "Apartment";
+                document.getElementById("bedrooms").value = "2 BR";
+                updateBenchmarkPreview();
+                document.getElementById("current-rent").value = 148000;
+                document.getElementById("proposed-rent").value = 152000;
+                document.getElementById("rent-notice-days").value = 110;
+                document.getElementById("eviction-served").value = "no";
+                toggleEvictionDetails();
+                showToast("Preset loaded: Dubai Marina Fair Slab Scenario.");
+            }
+            livePreviewSync();
+        }
+
+        // ---------------------------------------------------------------------
+        // 2. CORE RERA DECREE NO. 43 OF 2013 & NOTICE RULE ENGINE
+        // ---------------------------------------------------------------------
+        function computeCaseAnalysis() {
+            const tenantName = document.getElementById("tenant-name").value.trim() || "Tenant Applicant";
+            const ejariNumber = document.getElementById("ejari-number").value.trim() || "0120250000000000";
+            const area = document.getElementById("property-area").value;
+            const propType = document.getElementById("property-type").value;
+            const bedrooms = document.getElementById("bedrooms").value;
+            const marketAvg = Math.max(1000, parseFloat(document.getElementById("market-avg-input").value) || getPresetMarketAvg());
+            const currentRent = Math.max(1000, parseFloat(document.getElementById("current-rent").value) || 0);
+            const proposedRent = Math.max(1000, parseFloat(document.getElementById("proposed-rent").value) || 0);
+            const rentNoticeDays = Math.max(0, parseInt(document.getElementById("rent-notice-days").value, 10) || 0);
+
+            const evictionServed = document.getElementById("eviction-served").value === "yes";
+            const evictionChannel = document.getElementById("eviction-channel").value;
+            const evictionMonths = Math.max(0, parseInt(document.getElementById("eviction-months").value, 10) || 0);
+            const evictionReason = document.getElementById("eviction-reason").value;
+
+            const pctBelowMarket = ((marketAvg - currentRent) / marketAvg) * 100;
+
+            let allowedIncreasePct = 0;
+            if (currentRent >= marketAvg || pctBelowMarket <= 10) {
+                allowedIncreasePct = 0;
+            } else if (pctBelowMarket <= 20) {
+                allowedIncreasePct = 5;
+            } else if (pctBelowMarket <= 30) {
+                allowedIncreasePct = 10;
+            } else if (pctBelowMarket <= 40) {
+                allowedIncreasePct = 15;
+            } else {
+                allowedIncreasePct = 20;
+            }
+
+            const maxLegalRenewalRent = currentRent * (1 + allowedIncreasePct / 100);
+            const overchargeExposure = Math.max(0, proposedRent - maxLegalRenewalRent);
+            const proposedIncreasePct = currentRent > 0 ? ((proposedRent - currentRent) / currentRent) * 100 : 0;
+
+            const flags = [];
+            let disputeScore = 45;
+
+            if (proposedRent > maxLegalRenewalRent) {
+                disputeScore += 22;
+                flags.push({
+                    type: "violation",
+                    titleEn: `Rent Demand Exceeds Decree 43/2013 Cap (+${proposedIncreasePct.toFixed(1)}% vs. ${allowedIncreasePct}% Max)`,
+                    titleAr: `مطالبة إيجارية تتجاوز الحد القانوني المسموح (${allowedIncreasePct}%)`,
+                    descEn: `Maximum legal renewal rent is ${formatAED(maxLegalRenewalRent)}. Overcharge exposure is ${formatAED(overchargeExposure)}/yr.`,
+                    descAr: `الحد الأقصى للإيجار هو ${Math.round(maxLegalRenewalRent).toLocaleString()} درهم. فرق الزيادة غير المسموحة يبلغ ${Math.round(overchargeExposure).toLocaleString()} درهم سنوياً.`
+                });
+            } else {
+                flags.push({
+                    type: "compliant",
+                    titleEn: `Renewal Rent Within ${allowedIncreasePct}% Decree 43/2013 Slab`,
+                    titleAr: `قيمة التجديد ضمن النطاق المسموح (${allowedIncreasePct}%)`,
+                    descEn: `Proposed rent of ${formatAED(proposedRent)} is at or below the ${allowedIncreasePct}% statutory ceiling (${formatAED(maxLegalRenewalRent)}).`,
+                    descAr: `الإيجار المقترح لا يتجاوز السقف القانوني المحدد وفق المرسوم رقم 43 لسنة 2013.`
+                });
+            }
+
+            if (proposedRent !== currentRent && rentNoticeDays < 90) {
+                disputeScore += 16;
+                flags.push({
+                    type: "violation",
+                    titleEn: `Rent Notice Given ${rentNoticeDays} Days Before Expiry (< 90 Days Statutory Window)`,
+                    titleAr: `الإخطار بتعديل الإيجار تم قبل ${rentNoticeDays} يوماً فقط (أقل من 90 يوماً)`,
+                    descEn: `Notice of rent revision served under 90 days before contract expiry is flagged as non-compliant with the standard 90-day notice rule.`,
+                    descAr: `الإخطار بتعديل القيمة الإيجارية قبل أقل من 90 يوماً من انتهاء العقد يُعد مخالفاً لمهلة الإخطار المقررة.`
+                });
+            } else if (proposedRent !== currentRent) {
+                flags.push({
+                    type: "compliant",
+                    titleEn: `Rent Notice Window Met (${rentNoticeDays} Days ≥ 90 Days)`,
+                    titleAr: `استيفاء مهلة الإخطار المسبق (${rentNoticeDays} يوماً)`,
+                    descEn: `Rent adjustment notice satisfies the 90-day prior notice window.`,
+                    descAr: `تم توجيه إشعار تعديل الإيجار ضمن المهلة المحددة.`
+                });
+            }
+
+            let primaryFlagSummary = proposedRent > maxLegalRenewalRent ? "Overcharge Above RERA Cap" : "Slab Compliant";
+            if (evictionServed) {
+                const invalidChannel = evictionChannel === "WhatsApp / Email / SMS" || evictionChannel === "None / Verbal";
+                const invalidDuration = evictionMonths < 12;
+                const invalidReason = evictionReason === "Other / Unspecified";
+
+                if (invalidChannel || invalidDuration || invalidReason) {
+                    disputeScore += 15;
+                    primaryFlagSummary = "Defective Eviction Notice Flagged";
+                    const reasonsEn = [];
+                    const reasonsAr = [];
+                    if (invalidChannel) {
+                        reasonsEn.push(`Channel "${evictionChannel}" is not Notary Public or Registered Mail`);
+                        reasonsAr.push(`وسيلة التبليغ (${evictionChannel}) ليست عبر الكاتب العدل أو البريد المسجل`);
+                    }
+                    if (invalidDuration) {
+                        reasonsEn.push(`Duration is ${evictionMonths} months (< 12 months required)`);
+                        reasonsAr.push(`مدة الإشعار ${evictionMonths} أشهر (أقل من 12 شهراً)`);
+                    }
+                    if (invalidReason) {
+                        reasonsEn.push("Reason is not an enumerated statutory eviction ground");
+                        reasonsAr.push("السبب المذكور لا يندرج ضمن حالات الإخلاء النظامية");
+                    }
+                    flags.push({
+                        type: "violation",
+                        titleEn: "Eviction Notice Compliance Deficiency Flagged",
+                        titleAr: "ملاحظات جوهرية على صحة إشعار الإخلاء",
+                        descEn: reasonsEn.join(" • ") + ".",
+                        descAr: reasonsAr.join(" • ") + "."
+                    });
+                } else {
+                    flags.push({
+                        type: "warning",
+                        titleEn: `Formal Eviction Notice Logged (${evictionChannel}, ${evictionMonths} Mos)`,
+                        titleAr: `إشعار إخلاء مسجل (${evictionChannel} - ${evictionMonths} أشهر)`,
+                        descEn: `Served via ${evictionChannel} for ${evictionMonths} months citing "${evictionReason}".`,
+                        descAr: `تم توجيه الإشعار عبر ${evictionChannel} لمدة ${evictionMonths} أشهر.`
+                    });
+                }
+            }
+
+            disputeScore = Math.min(97, disputeScore);
+
+            return {
+                tenantName, ejariNumber, area, propType, bedrooms, marketAvg,
+                currentRent, proposedRent, rentNoticeDays, pctBelowMarket,
+                allowedIncreasePct, maxLegalRenewalRent, overchargeExposure,
+                proposedIncreasePct, evictionServed, evictionChannel, evictionMonths,
+                evictionReason, flags, disputeScore, primaryFlagSummary
+            };
+        }
+
+        function renderLiveSlabChart(allowedIncreasePct, pctBelowMarket) {
+            const slabs = [
+                { pct: 0, label: "≤ 10% below (or ≥ avg)", capText: "0% Max" },
+                { pct: 5, label: "10.01% – 20% below avg", capText: "5% Max" },
+                { pct: 10, label: "20.01% – 30% below avg", capText: "10% Max" },
+                { pct: 15, label: "30.01% – 40% below avg", capText: "15% Max" },
+                { pct: 20, label: "> 40% below avg", capText: "20% Max" }
+            ];
+            const container = document.getElementById("live-slab-chart");
+            container.innerHTML = slabs.map(s => {
+                const isActive = s.pct === allowedIncreasePct;
+                const widthPct = Math.max(12, (s.pct / 20) * 100);
+                return `
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[11px] ${isActive ? 'font-bold text-emerald-800' : 'text-slate-600'}">
+                            <span>${s.label}</span>
+                            <span>${s.capText}${isActive ? ' • ACTIVE SLAB' : ''}</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full transition-all duration-300 ${isActive ? 'bg-emerald-600' : 'bg-slate-300'}" style="width: ${widthPct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function livePreviewSync() {
+            const c = computeCaseAnalysis();
+            document.getElementById("live-pct-below").textContent = `${Math.max(0, c.pctBelowMarket).toFixed(1)}%`;
+            document.getElementById("live-slab-label").textContent = `${c.allowedIncreasePct}% Max Slab`;
+            document.getElementById("live-max-rent").textContent = formatAED(c.maxLegalRenewalRent);
+            document.getElementById("live-overcharge").textContent = formatAED(c.overchargeExposure);
+
+            const hasViolations = c.flags.some(f => f.type === "violation");
+            document.getElementById("live-dispute-score").textContent = hasViolations ? `${c.disputeScore}% High` : "Low / Fair";
+            document.getElementById("live-risk-tier").textContent = hasViolations ? "Strong statutory flags" : "Within index cap";
+
+            renderLiveSlabChart(c.allowedIncreasePct, c.pctBelowMarket);
+
+            document.getElementById("live-audit-list").innerHTML = c.flags.map(f => {
+                const badgeClass = f.type === "violation"
+                    ? "bg-rose-50 border-rose-200 text-rose-900"
+                    : f.type === "warning"
+                        ? "bg-amber-50 border-amber-200 text-amber-900"
+                        : "bg-emerald-50 border-emerald-200 text-emerald-900";
+                return `
+                    <div class="p-3 rounded-xl border ${badgeClass} text-xs">
+                        <div class="font-bold">${f.titleEn}</div>
+                        <div class="text-[11px] opacity-90 mt-0.5">${f.descEn}</div>
+                    </div>
+                `;
+            }).join("");
+
+            syncPrintableDossier(c);
+        }
+
+        function syncPrintableDossier(c, customRef = null) {
+            if (customRef) {
+                document.getElementById("dossier-ref").textContent = "REF: " + customRef;
+            }
+            document.getElementById("out-tenant").textContent = c.tenantName;
+            document.getElementById("out-ejari").textContent = c.ejariNumber;
+            document.getElementById("out-location").textContent = c.area;
+            document.getElementById("out-unit").textContent = `${c.propType} • ${c.bedrooms}`;
+            document.getElementById("out-current-rent").textContent = formatAED(c.currentRent);
+            document.getElementById("out-market-avg").textContent = formatAED(c.marketAvg);
+
+            const varianceText = c.pctBelowMarket > 0
+                ? `${c.pctBelowMarket.toFixed(2)}% Below Market`
+                : `${Math.abs(c.pctBelowMarket).toFixed(2)}% Above/At Market`;
+            document.getElementById("out-variance").textContent = varianceText;
+            document.getElementById("out-allowed-slab").textContent = `${c.allowedIncreasePct}% (Max ${formatAED(c.maxLegalRenewalRent)})`;
+
+            document.querySelectorAll("#slab-visualizer > div").forEach(el => {
+                const slabVal = parseInt(el.getAttribute("data-slab"), 10);
+                if (slabVal === c.allowedIncreasePct) {
+                    el.className = "p-2 rounded-lg border-2 border-emerald-600 bg-emerald-50 ring-2 ring-emerald-500/20";
+                    el.querySelector("div:first-child").className = "font-bold text-emerald-800";
+                    el.querySelector("div:last-child").className = "text-[10px] text-emerald-700";
+                } else {
+                    el.className = "p-2 rounded-lg border border-slate-200 bg-slate-50 opacity-70";
+                    el.querySelector("div:first-child").className = "font-bold text-slate-700";
+                    el.querySelector("div:last-child").className = "text-[10px] text-slate-500";
+                }
+            });
+
+            const hasViolations = c.flags.some(f => f.type === "violation");
+            const banner = document.getElementById("outcome-banner");
+            const badge = document.getElementById("outcome-badge");
+            const headline = document.getElementById("outcome-headline");
+            const subtext = document.getElementById("outcome-subtext");
+
+            if (hasViolations) {
+                banner.className = "rounded-xl p-4 bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4";
+                badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-700 text-white";
+                badge.textContent = `HIGH DISPUTE ALIGNMENT (${c.disputeScore}% STATISTICAL SCORE)`;
+                headline.textContent = "Statutory Cap or Notice Deficiencies Identified";
+            } else {
+                banner.className = "rounded-xl p-4 bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4";
+                badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-600 text-white";
+                badge.textContent = "COMPLIANT RENEWAL PARAMETERS";
+                headline.textContent = "Proposed Rent Appears Within Decree No. 43 of 2013 Slab";
+            }
+
+            subtext.textContent = `Proposed: ${formatAED(c.proposedRent)} (+${c.proposedIncreasePct.toFixed(1)}%) vs. Statutory Cap: ${formatAED(c.maxLegalRenewalRent)} (+${c.allowedIncreasePct}%).`;
+            document.getElementById("potential-savings").textContent = formatAED(c.overchargeExposure);
+
+            document.getElementById("flags-container").innerHTML = c.flags.map(flag => {
+                const isViolation = flag.type === "violation";
+                const isWarning = flag.type === "warning";
+                const cardStyle = isViolation
+                    ? "bg-rose-50/70 border-rose-200 text-rose-950"
+                    : isWarning
+                        ? "bg-amber-50/70 border-amber-200 text-amber-950"
+                        : "bg-emerald-50/70 border-emerald-200 text-emerald-950";
+                const iconName = isViolation ? "alert-triangle" : isWarning ? "info" : "check-circle";
+                const iconColor = isViolation ? "text-rose-600" : isWarning ? "text-amber-600" : "text-emerald-600";
+
+                return `
+                    <div class="p-3 rounded-xl border ${cardStyle} text-xs space-y-1">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 font-bold">
+                            <span class="flex items-center gap-1.5">
+                                <i data-lucide="${iconName}" class="w-4 h-4 ${iconColor} shrink-0"></i>
+                                ${flag.titleEn}
+                            </span>
+                            <span class="font-arabic text-right text-[11px]">${flag.titleAr}</span>
+                        </div>
+                        <p class="text-[11px] opacity-90 pl-5">${flag.descEn}</p>
+                        <p class="font-arabic text-[11px] opacity-90 text-right">${flag.descAr}</p>
+                    </div>
+                `;
+            }).join("");
+
+            document.getElementById("english-narrative").textContent =
+                `Administrative summary for Ejari (${c.ejariNumber}), ${c.bedrooms} ${c.propType} in ${c.area}. Current rent of ${formatAED(c.currentRent)} vs. RERA market average of ${formatAED(c.marketAvg)} (${Math.max(0, c.pctBelowMarket).toFixed(2)}% below market) corresponds to the ${c.allowedIncreasePct}% slab under Dubai Decree No. 43 of 2013 (max legal renewal: ${formatAED(c.maxLegalRenewalRent)}). Landlord proposed ${formatAED(c.proposedRent)} with ${c.rentNoticeDays} days' rent notice.`;
+
+            document.getElementById("arabic-narrative").textContent =
+                `ملخص إداري لعقد إيجاري رقم (${c.ejariNumber}) لوحدة (${c.propType} - ${c.bedrooms}) في ${c.area}. الإيجار الحالي ${Math.round(c.currentRent).toLocaleString()} درهم مقابل متوسط السوق ${Math.round(c.marketAvg).toLocaleString()} درهم يوافق شريحة الزيادة القصوى (${c.allowedIncreasePct}%) وفق المرسوم رقم (43) لسنة 2013 بحد أقصى ${Math.round(c.maxLegalRenewalRent).toLocaleString()} درهم، بينما الإيجار المقترح ${Math.round(c.proposedRent).toLocaleString()} درهم ومدة إخطار تعديل الإيجار ${c.rentNoticeDays} يوماً.`;
+
+            lucide.createIcons();
+        }
+
+        function handleCalculate(event) {
+            event.preventDefault();
+            if (creditsRemaining <= 0) {
+                showToast("No PRO credits left. Top up credits in the PRO B2B Portal.");
+                return;
+            }
+            const c = computeCaseAnalysis();
+            const refId = "RDC-2026-" + Math.floor(1000 + Math.random() * 9000);
+            syncPrintableDossier(c, refId);
+
+            creditsRemaining -= 1;
+            updateCreditCounters();
+
+            b2bCases.unshift({
+                ref: refId,
+                client: c.tenantName,
+                ejari: c.ejariNumber,
+                area: c.area,
+                propType: c.propType,
+                bedrooms: c.bedrooms,
+                marketAvg: c.marketAvg,
+                current: c.currentRent,
+                proposed: c.proposedRent,
+                rentNoticeDays: c.rentNoticeDays,
+                evictionServed: c.evictionServed,
+                evictionChannel: c.evictionChannel,
+                evictionMonths: c.evictionMonths,
+                evictionReason: c.evictionReason,
+                cap: `${c.allowedIncreasePct}% (${formatAED(c.maxLegalRenewalRent)})`,
+                flag: c.primaryFlagSummary,
+                hasViolation: c.flags.some(f => f.type === "violation")
+            });
+
+            renderB2BLedger();
+            switchTab("summary");
+            showToast(`Saved ${refId} & deducted 1 PRO credit (${creditsRemaining} left).`);
+        }
+
+        // ---------------------------------------------------------------------
+        // 3. B2B PRO TYPING CENTER PORTAL & CREDIT MANAGEMENT
+        // ---------------------------------------------------------------------
+        function updateCreditCounters() {
+            document.getElementById("header-credits-count").textContent = creditsRemaining;
+            document.getElementById("b2b-credits-display").textContent = creditsRemaining;
+            const totalGenerated = Math.max(8, 50 - creditsRemaining);
+            document.getElementById("b2b-total-cases").textContent = totalGenerated;
+            document.getElementById("b2b-revenue").textContent = formatAED(totalGenerated * 250);
+        }
+
+        function topUpCredits() {
+            creditsRemaining += 25;
+            updateCreditCounters();
+            showToast("Added 25 PRO Dossier Credits (AED 399 billed to center account).");
+        }
+
+        function resetDemoCredits() {
+            creditsRemaining = 50;
+            updateCreditCounters();
+            showToast("Demo quota reset to 50 credits.");
+        }
+
+        function reloadCaseIntoPredictor(index) {
+            const item = b2bCases[index];
+            if (!item) return;
+            document.getElementById("tenant-name").value = item.client;
+            document.getElementById("ejari-number").value = item.ejari;
+            document.getElementById("property-area").value = item.area;
+            document.getElementById("property-type").value = item.propType;
+            document.getElementById("bedrooms").value = item.bedrooms;
+            document.getElementById("market-avg-input").value = item.marketAvg;
+            document.getElementById("current-rent").value = item.current;
+            document.getElementById("proposed-rent").value = item.proposed;
+            document.getElementById("rent-notice-days").value = item.rentNoticeDays;
+            document.getElementById("eviction-served").value = item.evictionServed ? "yes" : "no";
+            toggleEvictionDetails();
+            document.getElementById("eviction-channel").value = item.evictionChannel;
+            document.getElementById("eviction-months").value = item.evictionMonths;
+            document.getElementById("eviction-reason").value = item.evictionReason;
+            livePreviewSync();
+            switchTab("intake");
+            showToast(`Reloaded case ${item.ref} into Predictor.`);
+        }
+
+        function renderB2BLedger() {
+            const tbody = document.getElementById("b2b-ledger-body");
+            const searchTerm = (document.getElementById("b2b-search")?.value || "").toLowerCase().trim();
+            const filterVal = document.getElementById("b2b-filter")?.value || "all";
+
+            const filtered = b2bCases
+                .map((item, idx) => ({ item, idx }))
+                .filter(({ item }) => {
+                    const matchesSearch = !searchTerm ||
+                        item.ref.toLowerCase().includes(searchTerm) ||
+                        item.client.toLowerCase().includes(searchTerm) ||
+                        item.ejari.toLowerCase().includes(searchTerm) ||
+                        item.area.toLowerCase().includes(searchTerm);
+                    const matchesFilter = filterVal === "all" ||
+                        (filterVal === "violation" && item.hasViolation) ||
+                        (filterVal === "compliant" && !item.hasViolation);
+                    return matchesSearch && matchesFilter;
+                });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">No matching client dossiers found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(({ item, idx }) => `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="py-3 px-4 font-mono font-semibold text-slate-700">${item.ref}</td>
+                    <td class="py-3 px-4 font-semibold text-slate-900">${item.client}</td>
+                    <td class="py-3 px-4 text-slate-600">${item.area} (${item.bedrooms})</td>
+                    <td class="py-3 px-4 text-slate-700">
+                        ${formatAED(item.current)} &rarr; <span class="font-semibold text-slate-900">${formatAED(item.proposed)}</span>
+                    </td>
+                    <td class="py-3 px-4">
+                        <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">
+                            ${item.cap}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 text-slate-600">${item.flag}</td>
+                    <td class="py-3 px-4 text-right">
+                        <button onclick="reloadCaseIntoPredictor(${idx})" class="text-emerald-700 hover:text-emerald-900 font-semibold underline">
+                            Reload
+                        </button>
+                    </td>
+                </tr>
+            `).join("");
+        }
+
+        // ---------------------------------------------------------------------
+        // 4. EXPORT, TABS & MODALS
+        // ---------------------------------------------------------------------
+        function buildPlainTextSummary() {
+            const ref = document.getElementById("dossier-ref").textContent;
+            const en = document.getElementById("english-narrative").textContent;
+            const ar = document.getElementById("arabic-narrative").textContent;
+            return `${ref}\nEjariClear RentCheck RDC Administrative Case Summary (Decree No. 43 of 2013)\n\n[EN]\n${en}\n\n[AR]\n${ar}\n\nDisclaimer: Administrative typing/modeling tool only; not legal advice.`;
+        }
+
+        function copyCaseSummaryText() {
+            const text = buildPlainTextSummary();
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textarea);
+            showToast("Bilingual case summary copied to clipboard.");
+        }
+
+        function downloadSummaryTxt() {
+            const text = buildPlainTextSummary();
+            const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "EjariGuard_RDC_Summary.txt";
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Downloaded text summary.");
+        }
+
+        function downloadPDF() {
+            const element = document.getElementById("printable-dossier");
+            const refText = document.getElementById("dossier-ref").textContent.replace("REF: ", "");
+            const opt = {
+                margin:       0.4,
+                filename:     `EjariClear_RentCheck_RDC_Summary_${refText}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+            showToast("Compiling bilingual RDC Administrative PDF...");
+            html2pdf().set(opt).from(element).save();
+        }
+
+        function switchTab(tabName) {
+            const intakeView = document.getElementById("view-intake");
+            const summaryView = document.getElementById("view-summary");
+            const b2bView = document.getElementById("view-b2b");
+
+            const tabIntake = document.getElementById("tab-intake");
+            const tabSummary = document.getElementById("tab-summary");
+            const tabB2b = document.getElementById("tab-b2b");
+
+            const activeCls = "flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-white text-slate-900 shadow-sm shrink-0";
+            const inactiveCls = "flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 shrink-0";
+
+            intakeView.classList.add("hidden");
+            summaryView.classList.add("hidden");
+            b2bView.classList.add("hidden");
+
+            tabIntake.className = inactiveCls;
+            tabSummary.className = inactiveCls;
+            tabB2b.className = inactiveCls;
+
+            if (tabName === "intake") {
+                intakeView.classList.remove("hidden");
+                tabIntake.className = activeCls;
+            } else if (tabName === "summary") {
+                summaryView.classList.remove("hidden");
+                tabSummary.className = activeCls;
+            } else if (tabName === "b2b") {
+                b2bView.classList.remove("hidden");
+                tabB2b.className = activeCls;
+            }
+            lucide.createIcons();
+        }
+
+        function openDisclaimerModal() {
+            document.getElementById("disclaimer-modal").classList.remove("hidden");
+        }
+
+        function closeDisclaimerModal() {
+            document.getElementById("disclaimer-modal").classList.add("hidden");
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-message").textContent = msg;
+            toast.classList.remove("hidden");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 3500);
+        }
+
+        // Initial render on page load (without deducting a credit)
+        window.addEventListener("DOMContentLoaded", () => {
+            updateBenchmarkPreview();
+            renderB2BLedger();
+            updateCreditCounters();
+        });
+    </script>
+</body>
+</html>
